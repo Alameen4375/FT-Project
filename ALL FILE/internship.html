@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Internship Portal</title>
+    <link rel="icon" href="./asset/Images/image/ft logo.webp" type="image/x-icon" />
+        <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- AOS Animation Library -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" />
+  <!-- default style -->
+  <link rel="stylesheet" href="./asset/styles/internship_style.css">
+
+  <!-- header & footer styles -->
+  <link rel="stylesheet" href="./asset/styles/header&footer.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top navbar-main">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="./asset/Images/image/ft logo.webp" alt="Future Tech Logo" class="me-2 navbar-logo" style="height:40px;" />
+        <span class="navbar-future">Future</span><span class="navbar-tech">Tech</span>
+      </a>
+
+      <!-- Hamburger toggle button -->
+      <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
+        aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Collapsible menu -->
+      <div class="collapse navbar-collapse" id="navbarCollapse">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="navbar-nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="navbar-nav-link" href="about.html">About</a></li>
+
+          <li class="nav-item dropdown">
+            <a class="navbar-nav-link dropdown-toggle" href="" id="navbarCourseDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">Course</a>
+            <ul class="dropdown-menu" aria-labelledby="navbarCourseDropdown">
+              <li><a class="navbar-dropdown-item dropdown-item" href="course.html#Software-Courses" >IT Course</a></li>
+              <li><a class="navbar-dropdown-item dropdown-item" href="course.html#Design-Courses"  >Graphic Design</a></li>
+              <li><a class="navbar-dropdown-item dropdown-item" href="course.html#video-editing"   >Video Editing</a></li>
+              <li><a class="navbar-dropdown-item dropdown-item" href="course.html#Commerce-courses">Commerce</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item"><a class="navbar-nav-link active" href="internship.html">Internship</a></li>
+          <li class="nav-item"><a class="navbar-nav-link" href="contact.html">Contact</a></li>
+
+          <li class="nav-item dropdown">
+            <a class="navbar-nav-link dropdown-toggle" href="#" id="navbarMoreDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">More</a>
+            <ul class="dropdown-menu" aria-labelledby="navbarMoreDropdown">
+              <li><a class="navbar-dropdown-item dropdown-item" href="project.html">Project</a></li>
+              <li><a class="navbar-dropdown-item dropdown-item" href="partnerships.html">Tie-up Companies</a></li>
+              <li><a class="navbar-dropdown-item dropdown-item" href="blogs.html">Blog</a></li>
+              <li><a class="navbar-dropdown-item dropdown-item" href="mentors.html">Trainers</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container my-5">
+    <div class="row g-4">
+      <!-- Data Science -->
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="card text-center" data-aos="fade-up" onclick="showDetail('dataScience')">
+          <i class="bi bi-bar-chart-line" style="font-size: 40px"></i>
+          <h5 class="mt-3">Data Science</h5>
+          <p>Analyze, visualize, predict data</p>
+          <button class="view-btn" onclick="event.stopPropagation(); showDetail('dataScience')">
+            View More
+          </button>
+        </div>
+      </div>
+      <!-- Python -->
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="card text-center" data-aos="fade-up" onclick="showDetail('pythonInternship')">
+          <i class="fa-brands fa-python" style="font-size: 40px"></i>
+          <h5 class="mt-3">Python</h5>
+          <p>Python programming</p>
+          <button class="view-btn" onclick="event.stopPropagation(); showDetail('pythonInternship')">
+            View More
+          </button>
+        </div>
+      </div>
+      <!-- Java -->
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="card text-center" data-aos="fade-up" onclick="showDetail('java')">
+          <i class="fa-brands fa-java" style="font-size: 40px"></i>
+          <h5 class="mt-3">Java</h5>
+          <p>Java programming</p>
+          <button class="view-btn" onclick="event.stopPropagation(); showDetail('java')">
+            View More
+          </button>
+        </div>
+      </div>
+      <!-- Accountant -->
+      <div class="row g-4">
+        <!-- 1. ACCOUNTANT -->
+        <div class="col-12 col-sm-6 col-lg-4">
+          <div class="card text-center p-3" data-aos="fade-up" onclick="showDetail('ACCOUNTANT')">
+            <i class="fa-solid fa-calculator" style="font-size: 40px"></i>
+            <h5 class="mt-3">Accountant</h5>
+            <p>Manage financial records & budgeting.</p>
+            <button class="view-btn" onclick="event.stopPropagation(); showDetail('ACCOUNTANT')">
+              View More
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. MS OFFICE -->
+        <div class="col-12 col-sm-6 col-lg-4">
+          <div class="card text-center p-3" data-aos="fade-up" onclick="showDetail('MS_OFFICE')">
+            <i class="fa-solid fa-file-lines" style="font-size: 40px"></i>
+            <h5 class="mt-3">MS Office</h5>
+            <p>Excel, Word, PowerPoint & productivity tools.</p>
+            <button class="view-btn" onclick="event.stopPropagation(); showDetail('MS_OFFICE')">
+              View More
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. BUSINESS ADMINISTRATION -->
+        <div class="col-12 col-sm-6 col-lg-4">
+          <div class="card text-center p-3" data-aos="fade-up" onclick="showDetail('BUSINESS_ADMINISTRATION')">
+            <i class="fa-solid fa-briefcase" style="font-size: 40px"></i>
+            <h5 class="mt-3">Business Administration</h5>
+            <p>Manage business operations & strategies.</p>
+            <button class="view-btn" onclick="event.stopPropagation(); showDetail('BUSINESS_ADMINISTRATION')">
+              View More
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. FRONT END DEVELOPMENT -->
+        <!-- <div class="col-12 col-sm-6 col-lg-4">
+            <div
+              class="card text-center p-3"
+              data-aos="fade-up"
+              onclick="showDetail('FRONT END DEVELOPMENT')"
+            >
+              <i class="fa-brands fa-html5" style="font-size: 40px"></i>
+              <h5 class="mt-3">Front End Development</h5>
+              <p>Build interactive web UIs using HTML, CSS, JS.</p>
+              <button
+                class="view-btn"
+                onclick="event.stopPropagation(); showDetail('FRONT END DEVELOPMENT')"
+              >
+                View More
+              </button>
+            </div>
+          </div> -->
+
+        <!-- 5. BACKEND DEVELOPMENT -->
+        <div class="col-12 col-sm-6 col-lg-4">
+          <div class="card text-center p-3" data-aos="fade-up" onclick="showDetail('BACKEND_DEVELOPMENT')">
+            <i class="fa-solid fa-server" style="font-size: 40px"></i>
+            <h5 class="mt-3">Backend Development</h5>
+            <p>Server-side logic, APIs & database systems.</p>
+            <button class="view-btn" onclick="event.stopPropagation(); showDetail('BACKEND_DEVELOPMENT')">
+              View More
+            </button>
+          </div>
+        </div>
+
+        <!-- 6. GRAPHIC DESIGN -->
+        <div class="col-12 col-sm-6 col-lg-4">
+          <div class="card text-center p-3" data-aos="fade-up" onclick="showDetail('GRAPHIC_DESIGN')">
+            <i class="fa-solid fa-pencil-ruler" style="font-size: 40px"></i>
+            <h5 class="mt-3">Graphic Design</h5>
+            <p>Create digital graphics, branding & UI assets.</p>
+            <button class="view-btn" onclick="event.stopPropagation(); showDetail('GRAPHIC_DESIGN')">
+              View More
+            </button>
+          </div>
+        </div>
+
+        <!-- 7. PYTHON AI -->
+        <div class="col-12 col-sm-6 col-lg-4">
+          <div class="card text-center p-3" data-aos="fade-up" onclick="showDetail('PYTHON_AI')">
+            <i class="fa-brands fa-python" style="font-size: 40px"></i>
+            <h5 class="mt-3">Python AI</h5>
+            <p>AI models, ML algorithms & automation.</p>
+            <button class="view-btn" onclick="event.stopPropagation(); showDetail('PYTHON_AI')">
+              View More
+            </button>
+          </div>
+        </div>
+
+        <!-- 8. WORDPRESS -->
+        <div class="col-12 col-sm-6 col-lg-4">
+          <div class="card text-center p-3" data-aos="fade-up" onclick="showDetail('WORDPRESS')">
+            <i class="fa-brands fa-wordpress" style="font-size: 40px"></i>
+            <h5 class="mt-3">WordPress</h5>
+            <p>Build & customize websites with WordPress CMS.</p>
+            <button class="view-btn" onclick="event.stopPropagation(); showDetail('WORDPRESS')">
+              View More
+            </button>
+          </div>
+        </div>
+
+        <!-- 9. VIDEO/EDITING -->
+        <div class="col-12 col-sm-6 col-lg-4">
+          <div class="card text-center p-3" data-aos="fade-up" onclick="showDetail('VIDEO/EDITING')">
+            <i class="fa-solid fa-film" style="font-size: 40px"></i>
+            <h5 class="mt-3">Video / Editing</h5>
+            <p>Edit videos, create animations & multimedia content.</p>
+            <button class="view-btn" onclick="event.stopPropagation(); showDetail('VIDEO/EDITING')">
+              View More
+            </button>
+          </div>
+        </div>
+        <!-- 10. DIGITAL MARKETING -->
+        <div class="col-12 col-sm-6 col-lg-4">
+          <div class="card text-center p-3" data-aos="fade-up" onclick="showDetail('DIGITAL_MARKETING')">
+            <i class="fa-solid fa-bullhorn" style="font-size: 40px"></i>
+            <h5 class="mt-3">Digital Marketing</h5>
+            <p>SEO, social media & online campaigns.</p>
+            <button class="view-btn" onclick="event.stopPropagation(); showDetail('DIGITAL_MARKETING')">
+              View More
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail Overlay Example -->
+  <div>
+    <div class="detail-overlay" id="dataScience">
+      <div class="detail-content">
+        <span class="close-btn" onclick="closeDetail('dataScience')">&times;</span>
+
+        <h1 style="color:#1e3a8a;"><i class="fa-solid fa-database"></i> ANALYZE, VISUALIZE, PREDICT: DATA SCIENCE
+          INTERNSHIP</h1>
+        <p>The Data Science in Action Internship is built for students and freshers eager to explore how raw data turns
+          into valuable insights. Through hands-on projects, you’ll learn data analysis techniques, create visual
+          dashboards, and get an introduction to machine learning. Using tools like Python, Excel, or Power BI, you’ll
+          practice making real-world decisions backed by data — guided by mentors and supported by project-based
+          learning.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-info-circle"></i> About the Internship</h2>
+        <p>A beginner-friendly, practical program to explore data science through projects, visualizations, and
+          analysis. Learn step by step with real datasets and mentor guidance.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-lightbulb"></i> Why Learn Data Science?</h2>
+        <p>Data drives industries, startups, and research today. Knowing how to analyze and visualize data helps you in
+          any career — from business and tech to marketing and design.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-graduation-cap"></i> What You Will Learn</h2>
+        <ul>
+          <li><i class="fa-solid fa-broom"></i> Data cleaning and preparation</li>
+          <li><i class="fa-solid fa-chart-line"></i> Exploratory data analysis (EDA)</li>
+          <li><i class="fa-solid fa-chart-pie"></i> Visualizing data with charts & dashboards</li>
+          <li><i class="fa-solid fa-file-code"></i> Basics of Python or Excel for data work</li>
+          <li><i class="fa-solid fa-robot"></i> Intro to predictive models and machine learning concepts</li>
+        </ul>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-star"></i> Program Highlights</h2>
+        <p>Project-based learning, mentor feedback, beginner-friendly tools, and a final live project to add to your CV
+          or portfolio.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-users"></i> Who Can Apply</h2>
+        <p>Ideal for college students, fresh graduates, or anyone curious about data. No coding experience required —
+          just basic computer skills and interest in numbers.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-clock"></i> Duration & Schedule</h2>
+        <p>Typically 15 days, with flexible part-time batches (weekday or weekend) to fit alongside studies or work.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-chart-simple"></i> Learning Outcomes</h2>
+        <p>Understand how to clean data, create charts, build dashboards, explain trends, and apply simple predictive
+          models — skills you can use in any industry.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-paper-plane"></i> How to Apply</h2>
+        <p>Apply online, upload your student ID or resume, select your preferred batch, and join orientation to get
+          started.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-certificate"></i> Certification & Recognition</h2>
+        <p>Get an internship certificate and proof of your live project — perfect for resumes, LinkedIn, and job
+          interviews.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-comment-dots"></i> Student Testimonials</h2>
+        <p>Read feedback from past interns who discovered data science, built real dashboards, and boosted their skills
+          for academics and jobs.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-question-circle"></i> FAQs</h2>
+        <p>Find answers about required tools, beginner readiness, batch timings, and what makes this internship
+          practical and easy to start.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-phone"></i> Contact Us</h2>
+        <p>Contact us anytime by call, WhatsApp, or email for help, queries, or to reserve your seat in the next batch.
+        </p>
+        <button class="apply-btn" onclick="flyApply(this,'dataScience')">
+          <span class="fly-icon"><i class="bi bi-send-fill"></i></span> Apply
+          Now
+        </button>
+      </div>
+    </div>
+    <div class="detail-overlay" id="pythonInternship">
+      <div class="detail-content">
+        <span class="close-btn" onclick="closeDetail('pythonInternship')">&times;</span>
+
+        <h1 style="color:#1e3a8a;"><i class="fa-solid fa-python"></i> PYTHON DEVELOPER ACCELERATOR PROGRAM</h1>
+        <p>The Python in Action Internship is designed to take you from beginner to confident coder. Through mentor-led
+          sessions, live coding practice, and real-world mini projects, you’ll discover why Python is the go-to language
+          for web development, data analysis, AI, and automation. Build coding confidence, learn problem-solving, and
+          add an impressive internship certificate to your resume.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-info-circle"></i> About the Internship</h2>
+        <p>Discover Python beyond theory: this internship focuses on real coding exercises, hands-on practice, and
+          mini-projects so you build skills that employers actually look for.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-lightbulb"></i> Why Learn Python?</h2>
+        <p>Python is everywhere — from websites and apps to AI, data analytics, and automation. Its clear syntax and
+          powerful libraries make it perfect for beginners and advanced developers alike.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-graduation-cap"></i> What You Will Learn</h2>
+        <ul>
+          <li><i class="fa-solid fa-code"></i> Python basics: variables, data types, loops & conditions</li>
+          <li><i class="fa-solid fa-list"></i> Data structures: lists, dictionaries & sets</li>
+          <li><i class="fa-solid fa-cogs"></i> Functions & modules: organize code efficiently</li>
+          <li><i class="fa-solid fa-file-lines"></i> File handling: read & write files</li>
+          <li><i class="fa-solid fa-robot"></i> Mini-projects: automate tasks or process data</li>
+        </ul>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-star"></i> Program Highlights</h2>
+        <p>Practical sessions, coding exercises, mentor guidance, peer discussion, and real projects — everything
+          designed to help you build confidence and understand the “why” behind the code.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-users"></i> Who Can Apply</h2>
+        <p>Perfect for students, fresh graduates, and anyone new to coding who wants to start with Python. No prior
+          programming knowledge needed — just curiosity and commitment.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-clock"></i> Duration & Schedule</h2>
+        <p>Usually 15 days. Choose weekday or weekend batches to match your college, work, or personal schedule.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-chart-simple"></i> Learning Outcomes</h2>
+        <p>By the end, you’ll write clean Python scripts, understand problem-solving, automate simple tasks, and gain
+          confidence to move on to advanced Python topics like web or data.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-paper-plane"></i> How to Apply</h2>
+        <p>Fill out our simple online form, upload your college ID or resume, choose your batch, and our team will help
+          you get started.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-certificate"></i> Certification & Recognition</h2>
+        <p>Earn an internship certificate and project completion acknowledgment to show practical coding experience on
+          your resume or LinkedIn.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-comment-dots"></i> Student Testimonials</h2>
+        <p>Read stories from past interns who discovered coding confidence, built real projects, and moved forward into
+          advanced coding or data courses.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-question-circle"></i> FAQs</h2>
+        <p>Find answers about prior knowledge, tools needed, software requirements, and what makes our internship
+          practical and beginner-friendly.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-phone"></i> Contact Us</h2>
+        <p>Call, WhatsApp, or email our team to ask questions or discuss the best batch for you.</p>
+
+        <button class="apply-btn" onclick="flyApply(this,'pythonInternship')">
+          <i class="fly-icon"></i> Apply Now
+        </button>
+      </div>
+    </div>
+    <div class="detail-overlay" id="java">
+      <div class="detail-content">
+        <span class="close-btn" onclick="closeDetail('java')">&times;</span>
+
+        <h1 style="color:#1e3a8a;"><i class="fa-brands fa-java"></i> BUILD, COMPILE, RUN: JAVA PROGRAMMING INTERNSHIP
+        </h1>
+        <p>The Java in Action Internship is designed for beginners and students who want to learn Java programming the
+          practical way. Start with basics, move to OOP, and finish with small projects. Mentor-led sessions and coding
+          exercises build real coding confidence.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-info-circle"></i> About the Internship</h2>
+        <p>Learn Java not just by watching, but by coding. Live coding practice and mini projects help you truly
+          understand Java.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-lightbulb"></i> Why Learn Java?</h2>
+        <p>Java is versatile, used in software, mobile apps, backend systems, and enterprise solutions. Mastering it
+          builds a solid foundation for your career.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-graduation-cap"></i> What You Will Learn</h2>
+        <ul>
+          <li><i class="fa-solid fa-code"></i> Core Java syntax and data types</li>
+          <li><i class="fa-solid fa-repeat"></i> Control structures: loops & conditions</li>
+          <li><i class="fa-solid fa-object-group"></i> OOP: classes, objects, inheritance, polymorphism</li>
+          <li><i class="fa-solid fa-list"></i> Basic data structures: arrays & lists</li>
+          <li><i class="fa-solid fa-bug"></i> Writing, compiling, and debugging Java programs</li>
+        </ul>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-star"></i> Program Highlights</h2>
+        <p>Practical coding sessions, real projects, mentor guidance, and peer discussions help you build skills, not
+          just theory.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-users"></i> Who Can Apply</h2>
+        <p>College students, fresh graduates, or anyone wanting to start coding in Java. No prior experience needed.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-clock"></i> Duration & Schedule</h2>
+        <p>Typically 1–2 months, flexible batches to fit college or work schedules.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-chart-simple"></i> Learning Outcomes</h2>
+        <p>Write Java programs confidently, understand OOP principles, debug code effectively, and build small projects.
+        </p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-paper-plane"></i> How to Apply</h2>
+        <p>Fill out the online form, upload your student ID or resume, and our team will guide you.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-certificate"></i> Certification & Recognition</h2>
+        <p>Internship certificate and proof of project completion to showcase your practical skills.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-comment-dots"></i> Student Testimonials</h2>
+        <p>Stories from past interns who built coding confidence and small applications successfully.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-question-circle"></i> FAQs</h2>
+        <p>Answers about software, prior coding knowledge, batch timings, and beginner-friendly program details.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-phone"></i> Contact Us</h2>
+        <p>Call, WhatsApp, or email our team for guidance or queries.</p>
+
+        <button class="apply-btn" onclick="flyApply(this,'java')">
+          <span class="fly-icon"><i class="fa-solid fa-paper-plane"></i></span> Apply Now
+        </button>
+      </div>
+    </div>
+    <div class="detail-overlay" id="MS_OFFICE">
+      <div class="detail-content">
+        <span class="close-btn" onclick="closeDetail('MS_OFFICE')">&times;</span>
+
+        <h1 style="color:#1e3a8a;"><i class="fa-solid fa-laptop-code"></i> BOOST YOUR CAREER WITH MS OFFICE INTERNSHIP
+        </h1>
+        <p>This internship provides in-depth, practical training on Microsoft Word, Excel, PowerPoint, and more through
+          assignments and projects.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-info-circle"></i> About the Internship</h2>
+        <p>Gain hands-on experience in Word, Excel, PowerPoint, and more to build skills highly valued in academics and
+          workplaces.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-lightbulb"></i> Why Learn MS Office?</h2>
+        <p>MS Office is essential in almost every industry. Mastering it improves productivity, communication, and
+          career opportunities.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-graduation-cap"></i> What You Will Learn</h2>
+        <ul>
+          <li><i class="fa-solid fa-file-word"></i> MS Word: Documents, formatting, templates, mail merge</li>
+          <li><i class="fa-solid fa-file-excel"></i> MS Excel: Formulas, functions, pivot tables, charts</li>
+          <li><i class="fa-solid fa-file-powerpoint"></i> MS PowerPoint: Presentations, animations, slide transitions
+          </li>
+          <li><i class="fa-solid fa-envelope"></i> MS Outlook / Access: Email management, databases</li>
+        </ul>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-star"></i> Program Highlights</h2>
+        <p>Live projects, mentor-led sessions, personalized feedback, practical assignments, and collaboration
+          opportunities.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-users"></i> Who Can Apply</h2>
+        <p>College students, recent graduates, job seekers, and professionals. Basic computer familiarity is enough.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-clock"></i> Duration & Schedule</h2>
+        <p>Typically 15 days, flexible weekday and weekend batches to fit college or work schedules.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-chart-simple"></i> Learning Outcomes</h2>
+        <p>Gain confidence in drafting documents, analyzing data, and creating presentations for academic and
+          professional use.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-paper-plane"></i> How to Apply</h2>
+        <p>Fill out the online form and upload your resume or college ID. Our team will guide you.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-certificate"></i> Certification & Recognition</h2>
+        <p>Receive a recognized internship certificate and project report acknowledgment.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-comment-dots"></i> Student Testimonials</h2>
+        <p>Stories from past interns who improved their MS Office skills and confidence through practical learning.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-question-circle"></i> FAQs</h2>
+        <p>Answers about eligibility, software version, batch timing, and other queries.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-phone"></i> Contact Us</h2>
+        <p>Call, WhatsApp, or email for guidance or help joining the internship.</p>
+
+        <button class="apply-btn" onclick="flyApply(this,'MS_OFFICE')">
+          <span class="fly-icon"><i class="fa-solid fa-paper-plane"></i></span> Apply Now
+        </button>
+      </div>
+    </div>
+    <div class="detail-overlay" id="ACCOUNTANT">
+      <div class="detail-content">
+        <span class="close-btn" onclick="closeDetail('ACCOUNTANT')">&times;</span>
+
+        <h1 style="color:#1e3a8a;"><i class="fa-solid fa-money-bill-wave"></i> PROFESSIONAL INTERNSHIP IN ACCOUNTING &
+          FINANCE</h1>
+        <p>Specialized program to gain real-world exposure in accounting practices. Work with TallyPrime, manage GST
+          compliance, handle payroll, and prepare financial reports under expert guidance.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-info-circle"></i> About the Internship</h2>
+        <p>Hands-on exposure to TallyPrime, GST compliance, payroll, and financial reporting in real-world scenarios.
+        </p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-lightbulb"></i> Why Learn Accounting?</h2>
+        <p>Accounting ensures transparency, legal compliance, and financial planning. Mastering it opens doors to
+          finance, auditing, taxation, and business roles.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-graduation-cap"></i> What You Will Learn</h2>
+        <ul>
+          <li><i class="fa-solid fa-file-invoice-dollar"></i> TallyPrime: Company creation, ledgers, vouchers, reports
+          </li>
+          <li><i class="fa-solid fa-receipt"></i> GST & Taxation: Calculation, filing, compliance</li>
+          <li><i class="fa-solid fa-user-tie"></i> Payroll: Employee salary processing, deductions, reports</li>
+          <li><i class="fa-solid fa-chart-line"></i> Financial Statements: Balance sheet, P&L, cash flow</li>
+          <li><i class="fa-solid fa-hand-holding-dollar"></i> Real-time scenarios to apply learning confidently</li>
+        </ul>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-star"></i> Program Highlights</h2>
+        <p>Live projects, mentor-led sessions, step-by-step practical training, and dedicated support.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-users"></i> Who Can Apply</h2>
+        <p>B.Com, M.Com, BBA, MBA students, fresh graduates, or anyone interested in accounting. Basic computer
+          knowledge is enough.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-clock"></i> Duration & Schedule</h2>
+        <p>Typically 15 days, flexible weekday and weekend batches.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-chart-simple"></i> Learning Outcomes</h2>
+        <p>Hands-on experience in TallyPrime, GST, payroll, and financial reporting to build confidence and accuracy.
+        </p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-paper-plane"></i> How to Apply</h2>
+        <p>Fill out the registration form, upload your resume or college ID. Team will guide you for orientation.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-certificate"></i> Certification & Recognition</h2>
+        <p>Certified internship certificate acknowledging Tally, GST, and practical accounting skills.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-comment-dots"></i> Student Testimonials</h2>
+        <p>Feedback from past interns who successfully applied skills in college or jobs.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-question-circle"></i> FAQs</h2>
+        <p>Answers about eligibility, course requirements, software, and batch timings.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-phone"></i> Contact Us</h2>
+        <p>Call, WhatsApp, or email for guidance or queries.</p>
+
+        <button class="apply-btn" onclick="flyApply(this,'ACCOUNTANT')">
+          <span class="fly-icon"><i class="fa-solid fa-paper-plane"></i></span> Apply Now
+        </button>
+      </div>
+    </div>
+
+
+
+
+
+
+
+    <!-- Apply Form Overlay -->
+    <div class="form-overlay" id="applyForm">
+      <div class="form-box">
+        <span class="close-btn" onclick="closeForm()">×</span>
+        <h3>Apply Form</h3>
+        <form>
+          <input type="text" placeholder="Name" class="form-control mb-3" />
+          <input type="email" placeholder="Email" class="form-control mb-3" />
+          <input type="tel" placeholder="Phone" class="form-control mb-3" />
+          <textarea placeholder="Message" class="form-control mb-3"></textarea>
+          <button class="btn w-100 btn-warning">Submit</button>
+        </form>
+      </div>
+    </div>
+    <div class="detail-overlay" id="BUSINESS_ADMINISTRATION">
+      <div class="detail-content">
+        <span class="close-btn" onclick="closeDetail('BUSINESS_ADMINISTRATION')">&times;</span>
+
+        <h1 style="color:#1e3a8a;"><i class="fa-solid fa-briefcase"></i> BUSSINESS IN ACTION: ADMINISTRATION &
+          OPERATIONS INTERNSHIP</h1>
+        <p>This internship brings Business Administration to life. Work on real projects, collaborate in teams, and
+          experience daily operations, planning, and decision-making just like in a real business environment.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-info-circle"></i> About the Internship</h2>
+        <p>Hands-on exposure to admin, strategy, HR, operations, and real business processes with practical examples.
+        </p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-lightbulb"></i> Why Learn Business Administration?</h2>
+        <p>Business Administration is the backbone of organizations. Mastering admin, strategy, HR, and operations
+          builds versatile skills for management, entrepreneurship, and leadership roles.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-graduation-cap"></i> What You Will Learn</h2>
+        <ul>
+          <li><i class="fa-solid fa-cogs"></i> Operations Management: Workflow, efficiency, and quality control</li>
+          <li><i class="fa-solid fa-users"></i> HR & Team Management: Recruitment basics, onboarding, and employee
+            engagement</li>
+          <li><i class="fa-solid fa-envelope"></i> Business Communication: Drafting emails, reports, and presentations
+          </li>
+          <li><i class="fa-solid fa-chart-line"></i> Marketing & Strategy: Market analysis, branding basics, and
+            planning</li>
+          <li><i class="fa-solid fa-wallet"></i> Basic Finance: Reading reports, budgeting, and expense tracking</li>
+        </ul>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-star"></i> Program Highlights</h2>
+        <p>Participate in projects, receive mentor feedback, attend interactive workshops, and build practical skills.
+          Flexible batches for easy scheduling alongside college or work.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-users"></i> Who Can Apply</h2>
+        <p>BBA, MBA, commerce, arts students, fresh graduates, or anyone eager to understand business operations. No
+          prior experience required.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-clock"></i> Duration & Schedule</h2>
+        <p>Typically 15 days, with flexible weekday or weekend batches to fit college or work schedules.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-chart-simple"></i> Learning Outcomes</h2>
+        <p>Gain real-world understanding of managing teams, projects, and clients. Improve communication,
+          problem-solving, and strategic thinking.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-paper-plane"></i> How to Apply</h2>
+        <p>Fill out the online form, upload your resume or college ID, and select your batch. Our team will contact you
+          for orientation.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-certificate"></i> Certification & Recognition</h2>
+        <p>Receive an internship certificate and project acknowledgment showcasing practical business administration
+          skills.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-comment-dots"></i> Student Testimonials</h2>
+        <p>Feedback from past interns who gained clarity, confidence, and practical knowledge through hands-on learning.
+        </p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-question-circle"></i> FAQs</h2>
+        <p>Get answers about eligibility, fees, certification, required skills, and program uniqueness to apply with
+          confidence.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-phone"></i> Contact Us</h2>
+        <p>Call, WhatsApp, or email our team for guidance or queries.</p>
+
+        <button class="apply-btn" onclick="flyApply(this,'BUSINESS_ADMINISTRATION')">
+          <span class="fly-icon"><i class="fa-solid fa-paper-plane"></i></span> Apply Now
+        </button>
+      </div>
+    </div>
+    <div class="detail-overlay" id="BACKEND_DEVELOPMENT">
+      <div class="detail-content">
+        <span class="close-btn" onclick="closeDetail('BACKEND_DEVELOPMENT')">&times;</span>
+
+        <h1 style="color:#1e3a8a;"><i class="fa-solid fa-server"></i> THE ENGINE ROOM: INTERNSHIP IN BACK-END
+          DEVELOPMENT</h1>
+        <p>This internship goes beyond tutorials: create secure, scalable server-side applications, design databases,
+          and build APIs that interact with front-end systems — all through mentor-guided, practical projects.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-info-circle"></i> About the Internship</h2>
+        <p>Hands-on experience in server-side programming, database design, API creation, and deployment with real-world
+          examples.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-lightbulb"></i> Why Learn Back-End Development?</h2>
+        <p>Back-end developers handle the logic that drives web and mobile apps. Mastering these skills opens
+          opportunities in tech teams, freelancing, and full-stack roles.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-graduation-cap"></i> What You Will Learn</h2>
+        <ul>
+          <li><i class="fa-solid fa-code"></i> Server-Side Programming: Node.js, Python, or PHP basics</li>
+          <li><i class="fa-solid fa-database"></i> Databases: SQL & NoSQL design, CRUD operations</li>
+          <li><i class="fa-solid fa-plug"></i> APIs: RESTful API design, integration & testing</li>
+          <li><i class="fa-solid fa-user-shield"></i> Authentication: User login, sessions, and security basics</li>
+          <li><i class="fa-solid fa-rocket"></i> Deployment, error handling, and real-world architecture tips</li>
+        </ul>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-star"></i> Program Highlights</h2>
+        <p>Learn by coding real projects: build back-end services, connect databases, create secure logins, and test
+          APIs — under mentorship and peer support.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-users"></i> Who Can Apply</h2>
+        <p>Students, graduates, or career switchers with basic programming knowledge (Python, JavaScript, or other
+          languages).</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-clock"></i> Duration & Schedule</h2>
+        <p>Typically 15 days, with flexible weekday or weekend options, ideal alongside college or work.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-chart-simple"></i> Learning Outcomes</h2>
+        <p>Build scalable back-end systems, structure databases, create REST APIs, and secure applications — skills
+          valued in startups and tech companies.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-paper-plane"></i> How to Apply</h2>
+        <p>Fill out the online form, upload your resume or college ID, select your batch. Orientation details will
+          follow.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-certificate"></i> Certification & Recognition</h2>
+        <p>Receive an internship certificate and project acknowledgment showcasing practical back-end skills.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-comment-dots"></i> Student Testimonials</h2>
+        <p>Past interns gained confidence, built real-world apps, and leveraged this experience in interviews and
+          freelance projects.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-question-circle"></i> FAQs</h2>
+        <p>Answers about tools, prior knowledge, coding requirements, and program fit for your learning path.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-phone"></i> Contact Us</h2>
+        <p>Call, WhatsApp, or email for guidance, queries, or batch selection assistance.</p>
+
+        <button class="apply-btn" onclick="flyApply(this,'BACKEND_DEVELOPMENT')">
+          <span class="fly-icon"><i class="fa-solid fa-paper-plane"></i></span> Apply Now
+        </button>
+      </div>
+    </div>
+    <div class="detail-overlay" id="PYTHON_AI">
+      <div class="detail-content">
+        <span class="close-btn" onclick="closeDetail('PYTHON_AI')">&times;</span>
+
+        <h1 style="color:#1e3a8a;"><i class="fa-solid fa-robot"></i> PYTHON FOR AI: PRACTICAL MACHINE LEARNING
+          INTERNSHIP</h1>
+        <p>This internship blends Python programming with beginner AI concepts to build smart applications. Through
+          mentor-led sessions, coding practice, and mini-projects, you’ll explore data analysis, predictive modeling,
+          and automation — gaining real-world skills for your resume.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-info-circle"></i> About the Internship</h2>
+        <p>Learn Python step by step, then explore how it’s used to build AI models, automate tasks, and analyze data in
+          real-world projects.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-lightbulb"></i> Why Learn Python for AI?</h2>
+        <p>Python is the top choice for AI and machine learning due to its simple syntax and powerful libraries.
+          Learning it opens doors to automation, data science, and AI careers.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-graduation-cap"></i> What You Will Learn</h2>
+        <ul>
+          <li><i class="fa-solid fa-code"></i> Python basics: syntax, loops, functions & data structures</li>
+          <li><i class="fa-solid fa-box"></i> Libraries: NumPy, pandas & basic visualization</li>
+          <li><i class="fa-solid fa-robot"></i> AI intro: machine learning concepts & predictive modeling</li>
+          <li><i class="fa-solid fa-project-diagram"></i> Mini-projects: automate tasks & make simple predictions</li>
+        </ul>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-star"></i> Program Highlights</h2>
+        <p>Real coding sessions, mentor guidance, peer discussions, and project-based learning to turn concepts into
+          practical skills.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-users"></i> Who Can Apply</h2>
+        <p>Students, recent graduates, or beginners in coding. No advanced math or prior AI experience required.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-clock"></i> Duration & Schedule</h2>
+        <p>Typically 15 days with flexible weekday or weekend batches to balance college or work.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-chart-simple"></i> Learning Outcomes</h2>
+        <p>Write clean Python scripts, handle data with pandas, create beginner-level AI models, and understand Python’s
+          role in AI systems.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-paper-plane"></i> How to Apply</h2>
+        <p>Register online, upload your resume or student ID, choose your preferred batch, and our team will guide you
+          through orientation.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-certificate"></i> Certification & Recognition</h2>
+        <p>Receive an internship certificate and project completion proof — a valuable addition to your resume and
+          LinkedIn profile.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-comment-dots"></i> Student Testimonials</h2>
+        <p>Read feedback from past interns who learned AI basics, built mini projects, and gained coding confidence.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-question-circle"></i> FAQs</h2>
+        <p>Answers about software requirements, prior knowledge, and what makes this internship practical and
+          beginner-friendly.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-phone"></i> Contact Us</h2>
+        <p>Call, WhatsApp, or email to ask questions or get help choosing your batch.</p>
+
+        <button class="apply-btn" onclick="flyApply(this,'PYTHON_AI')">
+          <span class="fly-icon"><i class="fa-solid fa-paper-plane"></i></span> Apply Now
+        </button>
+      </div>
+    </div>
+    <div class="detail-overlay" id="GRAPHIC_DESIGN">
+      <div class="detail-content">
+        <span class="close-btn" onclick="closeDetail('GRAPHIC_DESIGN')">&times;</span>
+
+        <h1 style="color:#1e3a8a;"><i class="fa-solid fa-paintbrush"></i> DESIGN IN ACTION: PRACTICAL GRAPHIC DESIGN
+          INTERNSHIP</h1>
+        <p>This internship is for beginners and creative minds to turn ideas into visuals. Learn design principles, gain
+          hands-on experience with Photoshop, Illustrator, and InDesign, and create logos, brochures, social media
+          posts, and more.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-info-circle"></i> About the Internship</h2>
+        <p>Practical learning where creativity meets technique: use design tools, complete real projects, and understand
+          what makes designs communicate effectively.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-lightbulb"></i> Why Learn Graphic Design?</h2>
+        <p>Design skills are in demand everywhere — branding, marketing, digital media, and freelance work. Learning
+          design helps express ideas visually and opens doors to creative careers.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-graduation-cap"></i> What You Will Learn</h2>
+        <ul>
+          <li><i class="fa-solid fa-circle-dot"></i> Fundamentals: color theory, typography, layout, balance</li>
+          <li><i class="fa-solid fa-image"></i> Tools: Photoshop, Illustrator, InDesign basics</li>
+          <li><i class="fa-solid fa-pencil-ruler"></i> Practical projects: logos, brochures, banners, social media
+            graphics</li>
+          <li><i class="fa-solid fa-file-export"></i> Exporting designs for print & digital</li>
+        </ul>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-star"></i> Program Highlights</h2>
+        <p>Real projects, creative brainstorming, mentor feedback, and portfolio building — everything to start creating
+          confidently.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-users"></i> Who Can Apply</h2>
+        <p>Students, fresh graduates, or anyone interested in visual communication. No prior design experience required
+          — just creativity and willingness to learn.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-clock"></i> Duration & Schedule</h2>
+        <p>Typically 15 days, with flexible weekday or weekend batches to fit study or work commitments.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-chart-simple"></i> Learning Outcomes</h2>
+        <p>Create eye-catching visuals, understand design logic, use professional tools, and compile a mini portfolio to
+          showcase your skills.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-paper-plane"></i> How to Apply</h2>
+        <p>Register online, upload your resume or college ID, choose your batch, and our team will guide you to start
+          your creative journey.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-certificate"></i> Certification & Recognition</h2>
+        <p>Receive an internship certificate and portfolio review — valuable additions to your CV or LinkedIn profile.
+        </p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-comment-dots"></i> Student Testimonials</h2>
+        <p>Past interns gained design confidence, created real projects, and started freelancing or further studies in
+          design.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-question-circle"></i> FAQs</h2>
+        <p>Answers about required tools, creative background, batch timings, and what makes this internship hands-on and
+          beginner-friendly.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-phone"></i> Contact Us</h2>
+        <p>Call, WhatsApp, or email to get guidance or join the internship.</p>
+
+        <button class="apply-btn" onclick="flyApply(this,'GRAPHIC_DESIGN')">
+          <span class="fly-icon"><i class="fa-solid fa-paper-plane"></i></span> Apply Now
+        </button>
+      </div>
+    </div>
+    <div class="detail-overlay" id="GRAPHIC_DESIGN">
+      <div class="detail-content">
+        <span class="close-btn" onclick="closeDetail('GRAPHIC_DESIGN')">&times;</span>
+
+        <h1 style="color:#1e3a8a;"><i class="fa-solid fa-paintbrush"></i> DESIGN IN ACTION: PRACTICAL GRAPHIC DESIGN
+          INTERNSHIP</h1>
+        <p>This internship is for beginners and creative minds to turn ideas into visuals. Learn design principles, gain
+          hands-on experience with Photoshop, Illustrator, and InDesign, and create logos, brochures, social media
+          posts, and more.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-info-circle"></i> About the Internship</h2>
+        <p>Practical learning where creativity meets technique: use design tools, complete real projects, and understand
+          what makes designs communicate effectively.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-lightbulb"></i> Why Learn Graphic Design?</h2>
+        <p>Design skills are in demand everywhere — branding, marketing, digital media, and freelance work. Learning
+          design helps express ideas visually and opens doors to creative careers.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-graduation-cap"></i> What You Will Learn</h2>
+        <ul>
+          <li><i class="fa-solid fa-circle-dot"></i> Fundamentals: color theory, typography, layout, balance</li>
+          <li><i class="fa-solid fa-image"></i> Tools: Photoshop, Illustrator, InDesign basics</li>
+          <li><i class="fa-solid fa-pencil-ruler"></i> Practical projects: logos, brochures, banners, social media
+            graphics</li>
+          <li><i class="fa-solid fa-file-export"></i> Exporting designs for print & digital</li>
+        </ul>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-star"></i> Program Highlights</h2>
+        <p>Real projects, creative brainstorming, mentor feedback, and portfolio building — everything to start creating
+          confidently.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-users"></i> Who Can Apply</h2>
+        <p>Students, fresh graduates, or anyone interested in visual communication. No prior design experience required
+          — just creativity and willingness to learn.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-clock"></i> Duration & Schedule</h2>
+        <p>Typically 15 days, with flexible weekday or weekend batches to fit study or work commitments.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-chart-simple"></i> Learning Outcomes</h2>
+        <p>Create eye-catching visuals, understand design logic, use professional tools, and compile a mini portfolio to
+          showcase your skills.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-paper-plane"></i> How to Apply</h2>
+        <p>Register online, upload your resume or college ID, choose your batch, and our team will guide you to start
+          your creative journey.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-certificate"></i> Certification & Recognition</h2>
+        <p>Receive an internship certificate and portfolio review — valuable additions to your CV or LinkedIn profile.
+        </p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-comment-dots"></i> Student Testimonials</h2>
+        <p>Past interns gained design confidence, created real projects, and started freelancing or further studies in
+          design.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-question-circle"></i> FAQs</h2>
+        <p>Answers about required tools, creative background, batch timings, and what makes this internship hands-on and
+          beginner-friendly.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-phone"></i> Contact Us</h2>
+        <p>Call, WhatsApp, or email to get guidance or join the internship.</p>
+
+        <button class="apply-btn" onclick="flyApply(this,'GRAPHIC_DESIGN')">
+          <span class="fly-icon"><i class="fa-solid fa-paper-plane"></i></span> Apply Now
+        </button>
+      </div>
+    </div>
+    <div class="detail-overlay" id="DIGITAL_MARKETING">
+      <div class="detail-content">
+        <span class="close-btn" onclick="closeDetail('DIGITAL_MARKETING')">&times;</span>
+
+        <h1 style="color:#1e3a8a;"><i class="fa-solid fa-bullhorn"></i> CLICKS AND CONTENT: PRACTICAL DIGITAL MARKETING
+          INTERNSHIP</h1>
+        <p>This internship gives beginners a real taste of digital marketing. Learn SEO, social media management,
+          content creation, paid ads, and analytics through live projects with mentor guidance.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-info-circle"></i> About the Internship</h2>
+        <p>Hands-on program covering real tools and strategies used by digital marketers. Manage live pages, design
+          campaigns, and measure results.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-lightbulb"></i> Why Learn Digital Marketing?</h2>
+        <p>Digital marketing drives business growth. Mastering it allows you to work across industries, build freelance
+          projects, or promote your own brand online.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-graduation-cap"></i> What You Will Learn</h2>
+        <ul>
+          <li><i class="fa-solid fa-magnifying-glass"></i> SEO basics & keyword research</li>
+          <li><i class="fa-brands fa-facebook"></i> Social media marketing: planning posts, designing graphics</li>
+          <li><i class="fa-solid fa-pen-nib"></i> Content marketing & copywriting tips</li>
+          <li><i class="fa-solid fa-credit-card"></i> Basics of paid ads (Google, Facebook)</li>
+          <li><i class="fa-solid fa-chart-line"></i> Analytics & measuring success</li>
+        </ul>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-star"></i> Program Highlights</h2>
+        <p>Live projects, campaign planning, mentor guidance, and portfolio-ready work demonstrating practical skills.
+        </p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-users"></i> Who Can Apply</h2>
+        <p>College students, fresh graduates, or anyone curious about digital marketing. No prior marketing experience
+          needed — just basic internet skills and creativity.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-clock"></i> Duration & Schedule</h2>
+        <p>Typically 15 days, with part-time weekday or weekend batches to fit alongside studies or work.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-chart-simple"></i> Learning Outcomes</h2>
+        <p>Plan campaigns, manage social media, run basic ads, write content, and track performance by the end of the
+          internship.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-paper-plane"></i> How to Apply</h2>
+        <p>Apply online, upload your student ID or resume, select your batch, and start your digital journey with mentor
+          guidance.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-certificate"></i> Certification & Recognition</h2>
+        <p>Earn an internship certificate and proof of live project work — great for CV, LinkedIn, or portfolio.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-comment-dots"></i> Student Testimonials</h2>
+        <p>Read success stories from interns who managed campaigns, built skills, and progressed to jobs, freelancing,
+          or further study.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-question-circle"></i> FAQs</h2>
+        <p>Answers to questions about prior knowledge, tools, batch timing, and why this internship is practical and
+          beginner-friendly.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-phone"></i> Contact Us</h2>
+        <p>Call, WhatsApp, or email for guidance, questions, or help choosing your batch.</p>
+
+        <button class="apply-btn" onclick="flyApply(this,'DIGITAL_MARKETING')">
+          <span class="fly-icon"><i class="fa-solid fa-paper-plane"></i></span> Apply Now
+        </button>
+      </div>
+    </div>
+    <div class="detail-overlay" id="VIDEO_EDITING">
+      <div class="detail-content">
+        <span class="close-btn" onclick="closeDetail('VIDEO_EDITING')">&times;</span>
+
+        <h1 style="color:#1e3a8a;"><i class="fa-solid fa-video"></i> VISUAL & SOUND CRAFT: INTERNSHIP IN AUDIO & VIDEO
+          EDITING</h1>
+        <p>This internship teaches creative minds how to transform raw footage and sound into polished content using
+          tools like Adobe Premiere Pro and Audacity through real projects and mentor guidance.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-info-circle"></i> About the Internship</h2>
+        <p>A hands-on, beginner-friendly program teaching practical editing techniques. Go from raw footage to finished,
+          shareable videos with creative sound mixing and visual effects.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-lightbulb"></i> Why Learn Audio & Video Editing?</h2>
+        <p>Video content is everywhere. Editing skills bring stories to life for work, freelancing, or personal creative
+          projects.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-graduation-cap"></i> What You Will Learn</h2>
+        <ul>
+          <li><i class="fa-solid fa-cut"></i> Cutting & merging video clips</li>
+          <li><i class="fa-solid fa-music"></i> Adding music, voice-overs & sound effects</li>
+          <li><i class="fa-solid fa-arrows-spin"></i> Transitions, text animations & overlays</li>
+          <li><i class="fa-solid fa-volume-high"></i> Audio balancing & noise reduction</li>
+          <li><i class="fa-solid fa-file-export"></i> Exporting in different formats for social media, YouTube, or
+            client projects</li>
+        </ul>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-star"></i> Program Highlights</h2>
+        <p>Real-world projects, mentor feedback, creative editing challenges, and a portfolio-ready experience with
+          videos and soundtracks.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-users"></i> Who Can Apply</h2>
+        <p>Students, fresh graduates, content creators, or anyone interested in video/sound editing. No prior experience
+          required.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-clock"></i> Duration & Schedule</h2>
+        <p>Typically 15 days with part-time batches (weekday or weekend) for flexible learning.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-chart-simple"></i> Learning Outcomes</h2>
+        <p>Create smooth cuts, sync audio, add titles & effects, balance sound, and export polished videos ready to
+          share.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-paper-plane"></i> How to Apply</h2>
+        <p>Apply online, upload your resume or student ID, select your batch, and get oriented with editing software and
+          guidance.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-certificate"></i> Certification & Recognition</h2>
+        <p>Earn an internship certificate and proof of edited projects — valuable for your CV, portfolio, or freelancing
+          profile.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-comment-dots"></i> Student Testimonials</h2>
+        <p>Past interns learned editing tools, built real videos, and applied skills for YouTube, college projects, or
+          freelance work.</p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-question-circle"></i> FAQs</h2>
+        <p>Find answers about software, beginner tools, batch timing, and why this program is practical and creative.
+        </p>
+
+        <h2 style="color:#f97316;"><i class="fa-solid fa-phone"></i> Contact Us</h2>
+        <p>Call, WhatsApp, or email for questions, guidance, or help joining your preferred batch.</p>
+
+        <button class="apply-btn" onclick="flyApply(this,'VIDEO_EDITING')">
+          <span class="fly-icon"><i class="fa-solid fa-paper-plane"></i></span> Apply Now
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- FOOTER -->
+  <footer class="footer-section">
+    <div class="container">
+      <div class="row footer-content">
+        <div class="col-md-4 mb-4">
+          <div class="footer-brand">
+            <img src="./asset/Images/image/ft logo.webp" alt="Future Tech Logo" style="height:35px;" />
+            <span class="footer-future">Future</span><span class="footer-tech">Tech</span>
+          </div>
+          <p class="mt-2">Empowering students with skills for tomorrow. Future Tech offers hands-on training in IT,
+            design, and media.</p>
+        </div>
+        <div class="col-md-2 footer-links">
+          <h6>Quick Links</h6>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="internship.html">Internship</a>
+        </div>
+        <div class="col-md-3 footer-links">
+          <h6>Courses</h6>
+          <a href="course.htmlSoftware-Courses">IT Course</a>
+          <a href="course.html#Design-Courses">Graphic Design</a>
+          <a href="course.html#video-editing">Video Editing</a>
+          <a href="course.html#Commerce-courses">Commerce</a>
+        </div>
+        <div class="col-md-3 footer-links">
+          <h6>More</h6>
+          <a href="project.html">Projects</a>
+          <a href="partnerships.html">Tie-up Companies</a>
+          <a href="blogs.html">Blog</a>
+          <a href="contact.html">Support</a>
+        </div>
+      </div>
+
+      <div class="icons-container">
+        <h5>Follow Us</h5>
+        <div class="icons">
+          <a href="https://www.facebook.com/profile.php?id=61556720379707&mibextid=ZbWKwL"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://whatsapp.com/channel/0029VaQBYN74yltWAXVcdN39"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://www.instagram.com/future_techacademy"><i class="fab fa-instagram"></i></a>
+          <a href="https://youtube.com/@FutureTechAcademy-vt1nw?si=-CfSIWaQWBXD7-Sf"><i class="fab fa-youtube"></i></a>
+        </div>
+
+        <div class="footer-subscribe-box mt-4">
+          <form class="footer-subscribe-form d-flex flex-column flex-md-row align-items-center"
+            onsubmit="event.preventDefault(); alert('Subscribed!');">
+            <input type="email" class="footer-input form-control me-md-2 mb-2 mb-md-0" placeholder="Enter your email"
+              required />
+            <button type="submit" class="footer-button btn">Subscribe</button>
+          </form>
+        </div>
+
+        <div class="footer-bottom mt-4">
+          © 2025 Future Tech. All rights reserved.
+        </div>
+      </div>
+  </footer>
+
+
+  <!-- WhatsApp Icon -->
+  <a href="https://wa.me/+918248539239" target="_blank" id="whatsapp-icon"><i class="bi bi-whatsapp"></i></a>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- default script -->
+  <script src="./asset/scripts/header&footer.js"></script>
+
+  <script src="./asset//scripts/internship_script.js"></script>
+</body>
+
+</html>

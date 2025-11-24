@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Course Card</title>
+    <link
+      rel="icon"
+      href="./asset/Images/image/ft logo.webp"
+      type="image/x-icon"
+    />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons (optional) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <!-- Icons -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- default style -->
+    <link rel="stylesheet" href="./asset/styles/header&footer.css" />
+    <link rel="stylesheet" href="./asset/styles/course_style.css" />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+
+    <style>
+  .search-container {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  /* 3 options */
+  .search-container .option-link {
+    background-color: gray;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: 0.3s;
+  }
+
+  .search-container .option-link:hover {
+    background-color: #0d6efd;
+  }
+
+  /* Search input initially hidden */
+  .search-input {
+    margin-left: auto;
+    width: 0;
+    opacity: 0;
+    padding: 6px 10px;
+    border-radius: 4px;
+    border: 1px solid #bbb;
+    font-size: 14px;
+    transition: width 0.4s ease, opacity 0.4s ease;
+  }
+
+  /* Search button */
+  .search-button {
+    background-color: #0d6efd;
+    border: none;
+    border-radius: 50%;
+    color: white;
+    padding: 8px 12px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .search-button:hover {
+    transform: scale(1.2);
+    background-color: #084298;
+  }
+
+  /* Hover container shows input */
+  .search-container:hover .search-input {
+    width: 200px;
+    opacity: 1;
+  }
+
+  /* Responsive */
+  @media (max-width: 576px) {
+    .search-container {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .search-container .search-input {
+      width: 100% !important;
+      margin-top: 5px;
+      margin-left: 0;
+    }
+
+    .search-button {
+      width: 100%;
+      margin-top: 5px;
+      margin-left: 0;
+    }
+  }
+      :root {
+        --accent1: #7c3aed;
+        --accent2: #06b6d4;
+        --bg: rgba(17, 25, 40, 0.85);
+        --text: #eef2ff;
+        --border: rgba(255, 255, 255, 0.12);
+        font-family: "Poppins", sans-serif;
+      }
+
+      /* ===== WHATSAPP ICON ===== */
+      #whatsapp-icon {
+        position: fixed;
+        right: 20px;
+        bottom: 90px;
+        z-index: 9999;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+        color: #fff;
+        font-size: 28px;
+        text-decoration: none;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+        transition: transform 0.12s ease, box-shadow 0.12s ease;
+      }
+      #whatsapp-icon:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+        color: #fff;
+      }
+
+      /* ===== ENROLL BUTTON ===== */
+      #enroll-btn {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        cursor: pointer;
+        background: linear-gradient(135deg, var(--accent1), var(--accent2));
+        color: white;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+        transition: transform 0.25s ease;
+        z-index: 999;
+      }
+      #enroll-btn:hover {
+        transform: scale(1.1);
+      }
+
+      /* ===== ENROLL POPUP ===== */
+      #enroll-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(6px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 998;
+      }
+      .enroll-box {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        width: 95%;
+        max-width: 400px;
+        padding: 26px;
+        color: var(--text);
+      }
+      .enroll-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+      }
+      .enroll-header h2 {
+        font-size: 18px;
+        font-weight: 600;
+      }
+      .enroll-close {
+        font-size: 22px;
+        color: rgba(255, 255, 255, 0.7);
+        cursor: pointer;
+      }
+      .enroll-close:hover {
+        color: #fff;
+      }
+      #enroll-form {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      #enroll-form input,
+      #enroll-form select,
+      #enroll-form textarea {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid var(--border);
+        color: var(--text);
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-size: 14px;
+        outline: none;
+      }
+      #enroll-form button {
+        background: linear-gradient(90deg, var(--accent1), var(--accent2));
+        border: none;
+        border-radius: 10px;
+        padding: 12px;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 480px) {
+        #enroll-btn {
+          width: 50px;
+          height: 50px;
+          font-size: 20px;
+        }
+        #whatsapp-icon {
+          width: 52px;
+          height: 52px;
+          bottom: 80px;
+          font-size: 24px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Floating WhatsApp button -->
+    <a href="https://wa.me/918248539239" target="_blank" id="whatsapp-icon"
+      ><i class="bi bi-whatsapp"></i
+    ></a>
+
+    <!-- Enroll Button -->
+    <button id="enroll-btn" aria-label="Enroll">
+      <i class="bi bi-pencil-square"></i>
+    </button>
+
+    <!-- Enroll Popup -->
+    <div id="enroll-overlay">
+      <div class="enroll-box">
+        <div class="enroll-header">
+          <h2><i class="bi bi-person-plus"></i> Enroll Now</h2>
+          <span class="enroll-close" id="enroll-close">&times;</span>
+        </div>
+        <form id="enroll-form">
+          <input type="text" placeholder="Full Name" required />
+          <input type="email" placeholder="Email" required />
+          <div style="position: relative">
+            <span
+              style="
+                position: absolute;
+                left: 12px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: #ccc;
+              "
+              >+91</span
+            >
+            <input
+              type="tel"
+              id="enroll-phone"
+              placeholder="Mobile Number"
+              maxlength="10"
+              required
+              style="padding-left: 45px"
+            />
+          </div>
+          <select required>
+            <option value="">Select Program</option>
+            <option>Web Development</option>
+            <option>Data Science</option>
+            <option>UI/UX Design</option>
+          </select>
+          <textarea rows="3" placeholder="Short Message (optional)"></textarea>
+          <button type="submit">Submit</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav
+      class="navbar navbar-expand-lg navbar-light bg-light sticky-top navbar-main"
+    >
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+          <img
+            src="./asset/Images/image/ft logo.webp"
+            alt="Future Tech Logo"
+            class="me-2 navbar-logo"
+            style="height: 40px"
+          />
+          <span class="navbar-future">Future</span
+          ><span class="navbar-tech">Tech</span>
+        </a>
+
+        <!-- Hamburger toggle button -->
+        <button
+          class="navbar-toggler d-lg-none"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarCollapse"
+          aria-controls="navbarCollapse"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <!-- Collapsible menu -->
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="navbar-nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="navbar-nav-link" href="about.html">About</a>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="navbar-nav-link active dropdown-toggle"
+                href="#"
+                id="navbarCourseDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                >Course</a
+              >
+              <ul class="dropdown-menu" aria-labelledby="navbarCourseDropdown">
+                <li>
+                  <a
+                    class="navbar-dropdown-item dropdown-item"
+                    href="#Software-Courses"
+                    >IT Course</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="navbar-dropdown-item dropdown-item"
+                    href="#Design-Courses"
+                    >Graphic Design</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="navbar-dropdown-item dropdown-item"
+                    href="#video-editing"
+                    >Video Editing</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="navbar-dropdown-item dropdown-item"
+                    href="#Commerce-courses"
+                    >Commerce</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <a class="navbar-nav-link" href="internship.html">Internship</a>
+            </li>
+            <li class="nav-item">
+              <a class="navbar-nav-link" href="contact.html">Contact</a>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="navbar-nav-link dropdown-toggle"
+                href="#"
+                id="navbarMoreDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                >More</a
+              >
+              <ul class="dropdown-menu" aria-labelledby="navbarMoreDropdown">
+                <li>
+                  <a
+                    class="navbar-dropdown-item dropdown-item"
+                    href="project.html"
+                    >Project</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="navbar-dropdown-item dropdown-item"
+                    href="partnerships.html"
+                    >Tie-up Companies</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="navbar-dropdown-item dropdown-item"
+                    href="blogs.html"
+                    >Blog</a
+                  >
+                </li>
+                <li>
+                  <a
+                    class="navbar-dropdown-item dropdown-item"
+                    href="mentors.html"
+                    >Trainers</a
+                  >
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  
+<div class="search-container">
+  <a href="#" class="option-link"><h6>IT Courses</h6></a>
+  <a href="#" class="option-link"><h6>Non IT</h6></a>
+  <a href="#" class="option-link"><h6>Other</h6></a>
+
+  <input type="text" class="search-input" placeholder="Search...">
+  <button class="search-button"><i class="bi bi-search"></i></button>
+</div>
+    <div class="container-fluid my-4">
+      <!-- g-4 adds gap between cards -->
+      <div class="row g-4">
+        <a href="#" id="Software-Courses">
+          <h2 id="first h1">
+            <span style="color: #1f64b8">SOFTWARE DEVELOPMENT </span>
+            <span style="color: #e0a800">Course</span>
+          </h2>
+        </a>
+
+        <!-- Card 1 -->
+        <div class="col-lg-4 col-md-6 col-12 P-5">
+          <a href="detail.html?course=java" onclick="showCard(1)">
+            <div class="course-wrapper h-100">
+              <div class="course-circle">
+                <img
+                  src="./asset/Images/img/java.png"
+                  style="object-fit: cover"
+                />
+              </div>
+              <div class="course-card">
+                <div class="row g-3 align-items-start">
+                  <div class="col-12">
+                    <span class="meta-pill">64 Hours</span>
+                    <!-- Badges instead of stars -->
+                    <div class="mt-2">
+                      <span class="badge bg-success">Popular</span>
+                      <span class="badge bg-info text-dark">Trending</span>
+                      <span class="badge bg-warning text-dark">New</span>
+                    </div>
+
+                    <h3 class="course-title">Java and Advanced Java</h3>
+                    <div class="info-box">
+                      In-center | Online | Career support | Full/Part time<br />
+                      <span style="opacity: 0.9; font-weight: 700"
+                        >64 Hours | Placements</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-lg-4 col-md-6 col-12 P-5">
+          <a href="detail.html?courses=python" onclick="showCard(2)">
+            <div class="course-wrapper h-100">
+              <div class="course-circle">
+                <img
+                  src="./asset/Images/img/Python.webp"
+                  alt="Full Stack Logo"
+                  style="object-fit: cover"
+                />
+              </div>
+              <div class="course-card">
+                <div class="row g-3 align-items-start">
+                  <div class="col-12">
+                    <span class="meta-pill">60 Hours</span>
+                    <!-- Badges instead of stars -->
+                    <div class="mt-2">
+                      <span class="badge bg-success">Popular</span>
+                      <span class="badge bg-info text-dark">Trending</span>
+                      <span class="badge bg-warning text-dark">New</span>
+                    </div>
+
+                    <h3 class="course-title">Python</h3>
+                    <div class="info-box">
+                      In-center | Online | Career support | Full/Part time<br />
+                      <span style="opacity: 0.9; font-weight: 700"
+                        >60 Hours | Placements</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-lg-4 col-md-6 col-12 P-5">
+          <a href="detail.html?courses=C Sharp" onclick="showCard(3)">
+            <div class="course-wrapper h-100">
+              <div class="course-circle">
+                <img
+                  src="./asset/Images/img/c sharp.jpg"
+                  alt="Full Stack Logo"
+                  style="object-fit: cover"
+                />
+              </div>
+              <div class="course-card">
+                <div class="row g-3 align-items-start">
+                  <div class="col-12">
+                    <span class="meta-pill">60 Hours</span>
+                    <!-- Badges instead of stars -->
+                    <div class="mt-2">
+                      <span class="badge bg-success">Popular</span>
+                      <span class="badge bg-info text-dark">Trending</span>
+                      <span class="badge bg-warning text-dark">New</span>
+                    </div>
+
+                    <h3 class="course-title">C Sharp</h3>
+                    <div class="info-box">
+                      In-center | Online | Career support | Full/Part time<br />
+                      <span style="opacity: 0.9; font-weight: 700"
+                        >60 Hours | Placements</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="col-lg-4 col-md-6 col-12 P-5">
+          <a href="'o'.html?courses=Dart" onclick="showCard(4)">
+            <div class="course-wrapper h-100">
+              <div class="course-circle">
+                <img
+                  src="./asset/Images/img/dart.jpg"
+                  style="object-fit: cover"
+                  alt="Mean Stack Logo"
+                />
+              </div>
+              <div class="course-card">
+                <div class="row g-3 align-items-start">
+                  <div class="col-12">
+                    <span class="meta-pill">45 Hours</span>
+                    <!-- Badges instead of stars -->
+                    <div class="mt-2">
+                      <span class="badge bg-success">Popular</span>
+                      <span class="badge bg-info text-dark">Trending</span>
+                      <span class="badge bg-warning text-dark">New</span>
+                    </div>
+
+                    <h3 class="course-title">Dart</h3>
+                    <div class="info-box">
+                      In-center | Online | Career support | Full/Part time<br />
+                      <span style="opacity: 0.9; font-weight: 700"
+                        >45 Hours | Placements</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="col-lg-4 col-md-6 col-12 P-5">
+          <a href="detail.html?courses=Flutter" onclick="showCard(5)">
+            <div class="course-wrapper h-100">
+              <div class="course-circle">
+                <img
+                  src="./asset/Images/img/Flutter-feature.png"
+                  style="object-fit: cover"
+                  alt="Full Stack Logo"
+                />
+              </div>
+              <div class="course-card">
+                <div class="row g-3 align-items-start">
+                  <div class="col-12">
+                    <span class="meta-pill">68 Hours</span>
+                    <!-- Badges instead of stars -->
+                    <div class="mt-2">
+                      <span class="badge bg-success">Popular</span>
+                      <span class="badge bg-info text-dark">Trending</span>
+                      <span class="badge bg-warning text-dark">New</span>
+                    </div>
+
+                    <h3 class="course-title">Flutter</h3>
+                    <div class="info-box">
+                      In-center | Online | Career support | Full/Part time<br />
+                      <span style="opacity: 0.9; font-weight: 700"
+                        >68 Hours | Placements</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="col-lg-4 col-md-6 col-12 P-5">
+          <a href="detail.html?courses=App Development" onclick="showCard(6)">
+            <div class="course-wrapper h-100">
+              <div class="course-circle">
+                <img
+                  src="./asset/Images/img/Application-Development.jpg"
+                  style="object-fit: cover"
+                  alt="Full Stack Logo"
+                />
+              </div>
+              <div class="course-card">
+                <div class="row g-3 align-items-start">
+                  <div class="col-12">
+                    <span class="meta-pill">90 Hours</span>
+                    <!-- Badges instead of stars -->
+                    <div class="mt-2">
+                      <span class="badge bg-success">Popular</span>
+                      <span class="badge bg-info text-dark">Trending</span>
+                      <span class="badge bg-warning text-dark">New</span>
+                    </div>
+
+                    <h3 class="course-title">App Develoment</h3>
+                    <div class="info-box">
+                      In-center | Online | Career support | Full/Part time<br />
+                      <span style="opacity: 0.9; font-weight: 700"
+                        >90 Hours | Placements</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="col-lg-4 col-md-6 col-12 P-5">
+          <a href="detail.html?courses=Html" onclick="showCard(7)">
+            <div class="course-wrapper h-100">
+              <div class="course-circle">
+                <img
+                  src="./asset/Images/img/html.jpg"
+                  style="object-fit: cover"
+                  alt="Mean Stack Logo"
+                />
+              </div>
+              <div class="course-card">
+                <div class="row g-3 align-items-start">
+                  <div class="col-12">
+                    <span class="meta-pill">20 Hours</span>
+                    <!-- Badges instead of stars -->
+                    <div class="mt-2">
+                      <span class="badge bg-success">Popular</span>
+                      <span class="badge bg-info text-dark">Trending</span>
+                      <span class="badge bg-warning text-dark">New</span>
+                    </div>
+
+                    <h3 class="course-title">Html</h3>
+                    <div class="info-box">
+                      In-center | Online | Career support | Full/Part time<br />
+                      <span style="opacity: 0.9; font-weight: 700"
+                        >20 Hours | Placements</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="col-lg-4 col-md-6 col-12 P-5">
+          <a href="detail.html?courses=Java Script" onclick="showCard(8)">
+            <div class="course-wrapper h-100">
+              <div class="course-circle">
+                <img
+                  src="./asset/Images/img/js.png"
+                  style="object-fit: cover"
+                  alt="Full Stack Logo"
+                />
+              </div>
+              <div class="course-card">
+                <div class="row g-3 align-items-start">
+                  <div class="col-12">
+                    <span class="meta-pill">60 Hours</span>
+                    <!-- Badges instead of stars -->
+                    <div class="mt-2">
+                      <span class="badge bg-success">Popular</span>
+                      <span class="badge bg-info text-dark">Trending</span>
+                      <span class="badge bg-warning text-dark">New</span>
+                    </div>
+
+                    <h3 class="course-title">Java Script</h3>
+                    <div class="info-box">
+                      In-center | Online | Career support | Full/Part time<br />
+                      <span style="opacity: 0.9; font-weight: 700"
+                        >60 Hours | Placements</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 9 -->
+        <div class="col-lg-4 col-md-6 col-12 P-5">
+          <a href="detail.html?courses=Full Stack Mean" onclick="showCard(9)">
+            <div class="course-wrapper h-100">
+              <div class="course-circle">
+                <img
+                  src="./asset/Images/img/mean.png"
+                  style="object-fit: cover"
+                  alt="Full Stack Logo"
+                />
+              </div>
+              <div class="course-card">
+                <div class="row g-3 align-items-start">
+                  <div class="col-12">
+                    <span class="meta-pill">60 Hours</span>
+                    <!-- Badges instead of stars -->
+                    <div class="mt-2">
+                      <span class="badge bg-success">Popular</span>
+                      <span class="badge bg-info text-dark">Trending</span>
+                      <span class="badge bg-warning text-dark">New</span>
+                    </div>
+
+                    <h3 class="course-title">Full Stack Mean</h3>
+                    <div class="info-box">
+                      In-center | Online | Career support | Full/Part time<br />
+                      <span style="opacity: 0.9; font-weight: 700"
+                        >60 Hours | Placements</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 10 -->
+        <div class="col-lg-4 col-md-6 col-12 P-5">
+          <a href="detail.html?courses=Full Stack Mern" onclick="showCard(10)">
+            <div class="course-wrapper h-100">
+              <div class="course-circle">
+                <img
+                  src="./asset/Images/img/MERN-Stack.jpg"
+                  style="object-fit: cover"
+                  alt="Full Stack Logo"
+                />
+              </div>
+              <div class="course-card">
+                <div class="row g-3 align-items-start">
+                  <div class="col-12">
+                    <span class="meta-pill">60 Hours</span>
+                    <!-- Badges instead of stars -->
+                    <div class="mt-2">
+                      <span class="badge bg-success">Popular</span>
+                      <span class="badge bg-info text-dark">Trending</span>
+                      <span class="badge bg-warning text-dark">New</span>
+                    </div>
+
+                    <h3 class="course-title">Full Stack Mern</h3>
+                    <div class="info-box">
+                      In-center | Online | Career support | Full/Part time<br />
+                      <span style="opacity: 0.9; font-weight: 700"
+                        >60 Hours | Placements</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 11 -->
+        <div class="col-lg-4 col-md-6 col-12 P-5">
+          <a href="detail.html?courses=Java Full Stack " onclick="showCard(11)">
+            <div class="course-wrapper h-100">
+              <div class="course-circle">
+                <img
+                  src="./asset/Images/img/Java-full-stack-image.webp"
+                  style="object-fit: cover"
+                  alt="Full Stack Logo"
+                />
+              </div>
+              <div class="course-card">
+                <div class="row g-3 align-items-start">
+                  <div class="col-12">
+                    <span class="meta-pill">160 Hours</span>
+                    <!-- Badges instead of stars -->
+                    <div class="mt-2">
+                      <span class="badge bg-success">Popular</span>
+                      <span class="badge bg-info text-dark">Trending</span>
+                      <span class="badge bg-warning text-dark">New</span>
+                    </div>
+
+                    <h3 class="course-title">Java Full Stack</h3>
+                    <div class="info-box">
+                      In-center | Online | Career support | Full/Part tim<br />
+                      <span style="opacity: 0.9; font-weight: 700"
+                        >160 Hours | Placements</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 12 -->
+        <div class="col-lg-4 col-md-6 col-12 P-5">
+          <a
+            href="detail.html?courses=Python Full Stack "
+            onclick="showCard(12)"
+          >
+            <div class="course-wrapper h-100">
+              <div class="course-circle">
+                <img
+                  src="./asset/Images/img/Python-Full-Stack-.png"
+                  style="object-fit: cover"
+                  alt="Full Stack Logo"
+                />
+              </div>
+              <div class="course-card">
+                <div class="row g-3 align-items-start">
+                  <div class="col-12">
+                    <span class="meta-pill">160 Hours</span>
+                    <!-- Badges instead of stars -->
+                    <div class="mt-2">
+                      <span class="badge bg-success">Popular</span>
+                      <span class="badge bg-info text-dark">Trending</span>
+                      <span class="badge bg-warning text-dark">New</span>
+                    </div>
+
+                    <h3 class="course-title">Python Full Stack</h3>
+                    <div class="info-box">
+                      In-center | Online | Career support | Full/Part tim<br />
+                      <span style="opacity: 0.9; font-weight: 700"
+                        >160 Hours | Placements</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 13 -->
+        <div class="col-lg-4 col-md-6 col-12 P-5">
+          <a href="detail.html?courses=Django" onclick="showCard(13)">
+            <div class="course-wrapper h-100">
+              <div class="course-circle">
+                <img
+                  src="./asset/Images/img/django.png"
+                  style="object-fit: cover"
+                  alt="Mean Stack Logo"
+                />
+              </div>
+              <div class="course-card">
+                <div class="row g-3 align-items-start">
+                  <div class="col-12">
+                    <span class="meta-pill">56 Hours</span>
+                    <!-- Badges instead of stars -->
+                    <div class="mt-2">
+                      <span class="badge bg-success">Popular</span>
+                      <span class="badge bg-info text-dark">Trending</span>
+                      <span class="badge bg-warning text-dark">New</span>
+                    </div>
+
+                    <h3 class="course-title">Django</h3>
+                    <div class="info-box">
+                      In-center | Online | Career support | Full/Part tim<br />
+                      <span style="opacity: 0.9; font-weight: 700"
+                        >56 Hours | Placements</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 14 -->
+        <div class="col-lg-4 col-md-6 col-12 P-5">
+          <a href="detail.html?courses=Word Press" onclick="showCard(14)">
+            <div class="course-wrapper h-100">
+              <div class="course-circle">
+                <img
+                  src="./asset/Images/img/wordpress-.webp"
+                  style="object-fit: cover"
+                  alt="Full Stack Logo"
+                />
+              </div>
+              <div class="course-card">
+                <div class="row g-3 align-items-start">
+                  <div class="col-12">
+                    <span class="meta-pill">60 Hours</span>
+                    <!-- Badges instead of stars -->
+                    <div class="mt-2">
+                      <span class="badge bg-success">Popular</span>
+                      <span class="badge bg-info text-dark">Trending</span>
+                      <span class="badge bg-warning text-dark">New</span>
+                    </div>
+
+                    <h3 class="course-title">Word press</h3>
+                    <div class="info-box">
+                      In-center | Online | Career support | Full/Part time<br />
+                      <span style="opacity: 0.9; font-weight: 700"
+                        >60 Hours | Placements</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 15 -->
+        <div class="col-lg-4 col-md-6 col-12 P-5">
+          <a href="detail.html?courses=Asp.Net" onclick="showCard(15)">
+            <div class="course-wrapper h-100">
+              <div class="course-circle">
+                <img
+                  src="./asset/Images/img/asp.net.logo.png"
+                  alt="Full Stack Logo"
+                />
+              </div>
+              <div class="course-card">
+                <div class="row g-3 align-items-start">
+                  <div class="col-12">
+                    <span class="meta-pill">100 Hours</span>
+                    <!-- Badges instead of stars -->
+                    <div class="mt-2">
+                      <span class="badge bg-success">Popular</span>
+                      <span class="badge bg-info text-dark">Trending</span>
+                      <span class="badge bg-warning text-dark">New</span>
+                    </div>
+
+                    <h3 class="course-title">Asp.Net</h3>
+                    <div class="info-box">
+                      In-center | Online | Career support | Full/Part time<br />
+                      <span style="opacity: 0.9; font-weight: 700"
+                        >100 Hours | Placements</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 16 -->
+        <div class="col-lg-4 col-md-6 col-12 P-5">
+          <a href="detail.html?courses=UI UX" onclick="showCard(16)">
+            <div class="course-wrapper h-100">
+              <div class="course-circle">
+                <img
+                  src="./asset/Images/img/ui ux.jpg"
+                  style="object-fit: cover"
+                  alt="Mean Stack Logo"
+                />
+              </div>
+              <div class="course-card">
+                <div class="row g-3 align-items-start">
+                  <div class="col-12">
+                    <span class="meta-pill">60 Hours</span>
+                    <!-- Badges instead of stars -->
+                    <div class="mt-2">
+                      <span class="badge bg-success">Popular</span>
+                      <span class="badge bg-info text-dark">Trending</span>
+                      <span class="badge bg-warning text-dark">New</span>
+                    </div>
+
+                    <h3 class="course-title">UI UX</h3>
+                    <div class="info-box">
+                      In-center | Online | Career support | Full/Part time<br />
+                      <span style="opacity: 0.9; font-weight: 700"
+                        >60 Hours | Placements</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 18 -->
+        <div class="col-lg-4 col-md-6 col-12 P-5">
+          <a
+            href="detail.html?courses=Selenium Automation Texting"
+            onclick="showCard(18)"
+          >
+            <div class="course-wrapper h-100">
+              <div class="course-circle">
+                <img
+                  src="./asset/Images/img/Selenium-automation-testing1.png"
+                  style="object-fit: cover"
+                  alt="Full Stack Logo"
+                />
+              </div>
+              <div class="course-card">
+                <div class="row g-3 align-items-start">
+                  <div class="col-12">
+                    <span class="meta-pill">60 Hours</span>
+                    <!-- Badges instead of stars -->
+                    <div class="mt-2">
+                      <span class="badge bg-success">Popular</span>
+                      <span class="badge bg-info text-dark">Trending</span>
+                      <span class="badge bg-warning text-dark">New</span>
+                    </div>
+
+                    <h3 class="course-title">Selenium Automation Texting</h3>
+                    <div class="info-box">
+                      In-center | Online | Career support | Full/Part time<br />
+                      <span style="opacity: 0.9; font-weight: 700"
+                        >60 Hours | Placements</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 19 -->
+        <div class="col-lg-4 col-md-6 col-12 P-5">
+          <a
+            href="detail.html?courses=Selenium Web Driver"
+            onclick="showCard(19)"
+          >
+            <div class="course-wrapper h-100">
+              <div class="course-circle">
+                <img
+                  src="./asset/Images/img/Selenium-automation-testing1.png"
+                  style="object-fit: cover"
+                  alt="Mean Stack Logo"
+                />
+              </div>
+              <div class="course-card">
+                <div class="row g-3 align-items-start">
+                  <div class="col-12">
+                    <span class="meta-pill">60 Hours</span>
+                    <!-- Badges instead of stars -->
+                    <div class="mt-2">
+                      <span class="badge bg-success">Popular</span>
+                      <span class="badge bg-info text-dark">Trending</span>
+                      <span class="badge bg-warning text-dark">New</span>
+                    </div>
+
+                    <h3 class="course-title">Selenium Web Driver</h3>
+                    <div class="info-box">
+                      In-center | Online | Career support | Full/Part time<br />
+                      <span style="opacity: 0.9; font-weight: 700"
+                        >60 Hours | Placements</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 20 -->
+        <div class="col-lg-4 col-md-6 col-12 P-5">
+          <a href="detail.html?courses=IOT" onclick="showCard(20)">
+            <div class="course-wrapper h-100">
+              <div class="course-circle">
+                <img
+                  src="./asset/Images/img/iot.jpg"
+                  style="object-fit: cover"
+                  alt="Full Stack Logo"
+                />
+              </div>
+              <div class="course-card">
+                <div class="row g-3 align-items-start">
+                  <div class="col-12">
+                    <span class="meta-pill">60 Hours</span>
+                    <!-- Badges instead of stars -->
+                    <div class="mt-2">
+                      <span class="badge bg-success">Popular</span>
+                      <span class="badge bg-info text-dark">Trending</span>
+                      <span class="badge bg-warning text-dark">New</span>
+                    </div>
+
+                    <h3 class="course-title">IOT</h3>
+                    <div class="info-box">
+                      In-center | Online | Career support | Full/Part time<br />
+                      <span style="opacity: 0.9; font-weight: 700"
+                        >60 Hours | Placements</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 21 -->
+        <div class="col-lg-4 col-md-6 col-12 P-5">
+          <a href="detail.html?courses=Data Science" onclick="showCard(21)">
+            <div class="course-wrapper h-100">
+              <div class="course-circle">
+                <img
+                  src="./asset/Images/img/data science.webp"
+                  style="object-fit: cover"
+                  alt="Full Stack Logo"
+                />
+              </div>
+              <div class="course-card">
+                <div class="row g-3 align-items-start">
+                  <div class="col-12">
+                    <span class="meta-pill">60 Hours</span>
+                    <!-- Badges instead of stars -->
+                    <div class="mt-2">
+                      <span class="badge bg-success">Popular</span>
+                      <span class="badge bg-info text-dark">Trending</span>
+                      <span class="badge bg-warning text-dark">New</span>
+                    </div>
+
+                    <h3 class="course-title">Data Science</h3>
+                    <div class="info-box">
+                      In-center | Online | Career support | Full/Part time<br />
+                      <span style="opacity: 0.9; font-weight: 700"
+                        >60 Hours | Placements</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 22 -->
+        <div class="col-lg-4 col-md-6 col-12 P-5">
+          <a
+            href="detail.html?courses=Artificial intelligince"
+            onclick="showCard(22)"
+          >
+            <div class="course-wrapper h-100">
+              <div class="course-circle">
+                <img
+                  src="./asset/Images/img/AI.jpg"
+                  style="object-fit: cover"
+                  alt="Mean Stack Logo"
+                />
+              </div>
+              <div class="course-card">
+                <div class="row g-3 align-items-start">
+                  <div class="col-12">
+                    <span class="meta-pill">60 Hours</span>
+                    <!-- Badges instead of stars -->
+                    <div class="mt-2">
+                      <span class="badge bg-success">Popular</span>
+                      <span class="badge bg-info text-dark">Trending</span>
+                      <span class="badge bg-warning text-dark">New</span>
+                    </div>
+
+                    <h3 class="course-title">Artificial intelligence (AI)</h3>
+                    <div class="info-box">
+                      In-center | Online | Career support | Full/Part time<br />
+                      <span style="opacity: 0.9; font-weight: 700"
+                        >60 Hours | Placements</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Card 23 -->
+        <div class="col-lg-4 col-md-6 col-12 P-5">
+          <a
+            href="detail.html?courses=Machine Learning(ML)"
+            onclick="showCard(23)"
+          >
+            <div class="course-wrapper h-100">
+              <div class="course-circle">
+                <img
+                  src="./asset/Images/img/machine_learning2.jpeg"
+                  style="object-fit: cover"
+                  alt="Full Stack Logo"
+                />
+              </div>
+              <div class="course-card">
+                <div class="row g-3 align-items-start">
+                  <div class="col-12">
+                    <span class="meta-pill">60 Hours</span>
+                    <!-- Badges instead of stars -->
+                    <div class="mt-2">
+                      <span class="badge bg-success">Popular</span>
+                      <span class="badge bg-info text-dark">Trending</span>
+                      <span class="badge bg-warning text-dark">New</span>
+                    </div>
+
+                    <h3 class="course-title">Machine learning (ML)</h3>
+                    <div class="info-box">
+                      In-center | Online | Career support | Full/Part time<br />
+                      <span style="opacity: 0.9; font-weight: 700"
+                        >60 Hours | Placements</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <a href="#" id="Commerce-courses">
+          <h2 id="first h2">
+            <span style="color: #1f64b8">Commerce </span>
+            <span style="color: rgb(255, 187, 0)">COURSES</span>
+          </h2>
+        </a>
+
+        <!-- Card 17 -->
+        <div class="col-lg-4 col-md-6 col-12 P-5">
+          <a href="detail.html?courses=Tally" onclick="showCard(17)">
+            <div class="course-wrapper h-100">
+              <div class="course-circle">
+                <img
+                  src="./asset/Images/img/tally-500x500.webp"
+                  style="object-fit: cover"
+                  alt="Full Stack Logo"
+                />
+              </div>
+              <div class="course-card">
+                <div class="row g-3 align-items-start">
+                  <div class="col-12">
+                    <span class="meta-pill">60 Hours</span>
+                    <!-- Badges instead of stars -->
+                    <div class="mt-2">
+                      <span class="badge bg-success">Popular</span>
+                      <span class="badge bg-info text-dark">Trending</span>
+                      <span class="badge bg-warning text-dark">New</span>
+                    </div>
+
+                    <h3 class="course-title">Tally</h3>
+                    <div class="info-box">
+                      In-center | Online | Career support | Full/Part time<br />
+                      <span style="opacity: 0.9; font-weight: 700"
+                        >60 Hours | Placements</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <a id="Design-Courses" href="#">
+          <h2 id="first h3">
+            <span style="color: #1f64b8">Design</span>
+            <span style="color: rgb(255, 187, 0)">COURSES</span>
+          </h2>
+        </a>
+
+        <!-- Card 22 -->
+        <div class="col-lg-4 col-md-6 col-12 P-5">
+          <a
+            href="detail.html?courses=Artificial intelligince"
+            onclick="showCard(22)"
+          >
+            <div class="course-wrapper h-100">
+              <div class="course-circle">
+                <img
+                  src="./asset/Images/img/AI.jpg"
+                  style="object-fit: cover"
+                  alt="Mean Stack Logo"
+                />
+              </div>
+              <div class="course-card">
+                <div class="row g-3 align-items-start">
+                  <div class="col-12">
+                    <span class="meta-pill">60 Hours</span>
+                    <!-- Badges instead of stars -->
+                    <div class="mt-2">
+                      <span class="badge bg-success">Popular</span>
+                      <span class="badge bg-info text-dark">Trending</span>
+                      <span class="badge bg-warning text-dark">New</span>
+                    </div>
+
+                    <h3 class="course-title">Artificial intelligence (AI)</h3>
+                    <div class="info-box">
+                      In-center | Online | Career support | Full/Part time<br />
+                      <span style="opacity: 0.9; font-weight: 700"
+                        >60 Hours | Placements</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <a id="video-editing" href="#">
+          <h2 id="first h4">
+            <span style="color: #1f64b8">Video</span>
+            <span style="color: rgb(255, 187, 0)">Editing</span>
+          </h2>
+        </a>
+
+        <!-- Card 22 -->
+        <div class="col-lg-4 col-md-6 col-12 P-5">
+          <a
+            href="detail.html?courses=Artificial intelligince"
+            onclick="showCard(22)"
+          >
+            <div class="course-wrapper h-100">
+              <div class="course-circle">
+                <img
+                  src="./asset/Images/img/AI.jpg"
+                  style="object-fit: cover"
+                  alt="Mean Stack Logo"
+                />
+              </div>
+              <div class="course-card">
+                <div class="row g-3 align-items-start">
+                  <div class="col-12">
+                    <span class="meta-pill">60 Hours</span>
+                    <!-- Badges instead of stars -->
+                    <div class="mt-2">
+                      <span class="badge bg-success">Popular</span>
+                      <span class="badge bg-info text-dark">Trending</span>
+                      <span class="badge bg-warning text-dark">New</span>
+                    </div>
+
+                    <h3 class="course-title">Artificial intelligence (AI)</h3>
+                    <div class="info-box">
+                      In-center | Online | Career support | Full/Part time<br />
+                      <span style="opacity: 0.9; font-weight: 700"
+                        >60 Hours | Placements</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+    <!-- FOOTER -->
+    <footer class="footer-section">
+      <div class="container">
+        <div class="row footer-content">
+          <div class="col-md-4 mb-4">
+            <div class="footer-brand">
+              <img
+                src="./asset/Images/image/ft logo.webp"
+                alt="Future Tech Logo"
+                style="height: 35px"
+              />
+              <span class="footer-future">Future</span
+              ><span class="footer-tech">Tech</span>
+            </div>
+            <p class="mt-2">
+              Empowering students with skills for tomorrow. Future Tech offers
+              hands-on training in IT, design, and media.
+            </p>
+          </div>
+          <div class="col-md-2 footer-links">
+            <h6>Quick Links</h6>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="internship.html">Internship</a>
+          </div>
+          <div class="col-md-3 footer-links">
+            <h6>Courses</h6>
+            <a href="course.htmlSoftware-Courses">IT Course</a>
+            <a href="course.html#Design-Courses">Graphic Design</a>
+            <a href="course.html#video-editing">Video Editing</a>
+            <a href="course.html#Commerce-courses">Commerce</a>
+          </div>
+          <div class="col-md-3 footer-links">
+            <h6>More</h6>
+            <a href="project.html">Projects</a>
+            <a href="partnerships.html">Tie-up Companies</a>
+            <a href="blogs.html">Blog</a>
+            <a href="contact.html">Support</a>
+          </div>
+        </div>
+
+        <div class="icons-container">
+          <h5>Follow Us</h5>
+          <div class="icons">
+            <a
+              href="https://www.facebook.com/profile.php?id=61556720379707&mibextid=ZbWKwL"
+              ><i class="fab fa-facebook-f"></i
+            ></a>
+            <a href="https://whatsapp.com/channel/0029VaQBYN74yltWAXVcdN39"
+              ><i class="fab fa-whatsapp"></i
+            ></a>
+            <a href="https://www.instagram.com/future_techacademy"
+              ><i class="fab fa-instagram"></i
+            ></a>
+            <a
+              href="https://youtube.com/@FutureTechAcademy-vt1nw?si=-CfSIWaQWBXD7-Sf"
+              ><i class="fab fa-youtube"></i
+            ></a>
+          </div>
+
+          <div class="footer-subscribe-box mt-4">
+            <form
+              class="footer-subscribe-form d-flex flex-column flex-md-row align-items-center"
+              onsubmit="event.preventDefault(); alert('Subscribed!');"
+            >
+              <input
+                type="email"
+                class="footer-input form-control me-md-2 mb-2 mb-md-0"
+                placeholder="Enter your email"
+                required
+              />
+              <button type="submit" class="footer-button btn">Subscribe</button>
+            </form>
+          </div>
+
+          <div class="footer-bottom mt-4">
+            © 2025 Future Tech. All rights reserved.
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./asset/scripts/header&footer.js"></script>
+    <script src="./asset/scripts/course_script.js"></script>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Bootstrap JS (optional if you need JS) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Enroll Popup Script
+      const enrollBtn = document.getElementById("enroll-btn");
+      const enrollOverlay = document.getElementById("enroll-overlay");
+      const enrollClose = document.getElementById("enroll-close");
+
+      enrollBtn.addEventListener("click", () => {
+        enrollOverlay.style.display = "flex";
+      });
+      enrollClose.addEventListener("click", () => {
+        enrollOverlay.style.display = "none";
+      });
+      window.addEventListener("click", (e) => {
+        if (e.target == enrollOverlay) enrollOverlay.style.display = "none";
+      });
+    </script>
+  </body>
+</html>

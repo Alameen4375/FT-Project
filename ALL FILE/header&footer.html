@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Future Tech</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<!-- default style -->
+    <link rel="stylesheet" href="./asset/styles">
+    
+    <!-- header & footer styles -->
+    <link rel="stylesheet" href="./asset/styles/header&footer.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top navbar-main">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="image/logo.png" alt="Future Tech Logo" class="me-2 navbar-logo" style="height:40px;" />
+        <span class="navbar-future">Future</span><span class="navbar-tech">Tech</span>
+      </a>
+
+      <!-- Hamburger toggle button -->
+      <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false"
+        aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Collapsible menu -->
+      <div class="collapse navbar-collapse" id="navbarCollapse">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="navbar-nav-link active" href="#">Home</a></li>
+          <li class="nav-item"><a class="navbar-nav-link" href="#">About</a></li>
+
+          <li class="nav-item dropdown">
+            <a class="navbar-nav-link dropdown-toggle" href="#" id="navbarCourseDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">Course</a>
+            <ul class="dropdown-menu" aria-labelledby="navbarCourseDropdown">
+              <li><a class="navbar-dropdown-item dropdown-item" href="#">IT Course</a></li>
+              <li><a class="navbar-dropdown-item dropdown-item" href="#">Graphic Design</a></li>
+              <li><a class="navbar-dropdown-item dropdown-item" href="#">Video Editing</a></li>
+              <li><a class="navbar-dropdown-item dropdown-item" href="#">Compass</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item"><a class="navbar-nav-link" href="#">Internship</a></li>
+          <li class="nav-item"><a class="navbar-nav-link" href="#">Contact</a></li>
+
+          <li class="nav-item dropdown">
+            <a class="navbar-nav-link dropdown-toggle" href="#" id="navbarMoreDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">More</a>
+            <ul class="dropdown-menu" aria-labelledby="navbarMoreDropdown">
+              <li><a class="navbar-dropdown-item dropdown-item" href="#">Project</a></li>
+              <li><a class="navbar-dropdown-item dropdown-item" href="#">Tie-up Companies</a></li>
+              <li><a class="navbar-dropdown-item dropdown-item" href="#">Blog</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- FOOTER -->
+  <footer class="footer-section">
+    <div class="container">
+      <div class="row footer-content">
+        <div class="col-md-4 mb-4">
+          <div class="footer-brand">
+            <img src="image/logo.png" alt="Future Tech Logo" style="height:35px;" />
+            <span class="footer-future">Future</span><span class="footer-tech">Tech</span>
+          </div>
+          <p class="mt-2">Empowering students with skills for tomorrow. Future Tech offers hands-on training in IT,
+            design, and media.</p>
+        </div>
+        <div class="col-md-2 footer-links">
+          <h6>Quick Links</h6>
+          <a href="#">Home</a>
+          <a href="#">About</a>
+          <a href="#">Contact</a>
+          <a href="#">Internship</a>
+        </div>
+        <div class="col-md-3 footer-links">
+          <h6>Courses</h6>
+          <a href="#">IT Course</a>
+          <a href="#">Graphic Design</a>
+          <a href="#">Video Editing</a>
+          <a href="#">Compass</a>
+        </div>
+        <div class="col-md-3 footer-links">
+          <h6>More</h6>
+          <a href="#">Projects</a>
+          <a href="#">Tie-up Companies</a>
+          <a href="#">Blog</a>
+          <a href="#">Support</a>
+        </div>
+      </div>
+
+      <div class="icons-container">
+        <h5>Follow Us</h5>
+        <div class="icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+
+        <div class="footer-subscribe-box mt-4">
+          <form class="footer-subscribe-form d-flex flex-column flex-md-row align-items-center"
+            onsubmit="event.preventDefault(); alert('Subscribed!');">
+            <input type="email" class="footer-input form-control me-md-2 mb-2 mb-md-0" placeholder="Enter your email"
+              required />
+            <button type="submit" class="footer-button btn">Subscribe</button>
+          </form>
+        </div>
+
+        <div class="footer-bottom mt-4">
+          © 2025 Future Tech. All rights reserved.
+        </div>
+      </div>
+  </footer>
+
+  <!-- default script -->
+  <script src="./asset/scripts/header&footer.js"></script>
+
+  <!-- Bootstrap Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+
+  <!-- Scroll Progress Indicator -->
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+<style>
+  
+        /* Smooth Scroll Indicator */
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            transition: width 0.1s ease;
+            z-index: 9999;
+        }
+
+        
+</style>
+
+</body>
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trainers</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- AOS Animation CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="./asset/styles/mentors_style.css">
+    <!-- Header & Footer style -->
+    <link rel="stylesheet" href="./asset/styles/header&footer.css">
+        <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+        <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<style>
+:root{
+  --accent1:#7c3aed;
+  --accent2:#06b6d4;
+  --bg:rgba(17,25,40,0.85);
+  --text:#eef2ff;
+  --border:rgba(255,255,255,0.12);
+  font-family:"Poppins",sans-serif;
+}
+
+/* ===== WHATSAPP ICON ===== */
+#whatsapp-icon {
+  position: fixed; right: 20px; bottom: 90px; z-index: 9999;
+  width: 60px; height: 60px; border-radius: 50%; display: flex;
+  align-items: center; justify-content: center; background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  color: #fff; font-size: 28px; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+#whatsapp-icon:hover{transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,0.22); color: #fff;}
+
+/* ===== ENROLL BUTTON ===== */
+#enroll-btn {
+  position: fixed; bottom: 20px; right: 20px;
+  width: 60px; height: 60px; border-radius: 50%; border: none;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; cursor: pointer;
+  background: linear-gradient(135deg,var(--accent1),var(--accent2));
+  color: white; box-shadow: 0 8px 22px rgba(0,0,0,0.45); transition: transform .25s ease; z-index: 999;
+}
+#enroll-btn:hover{transform: scale(1.1);}
+
+/* ===== ENROLL POPUP ===== */
+#enroll-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(6px);
+  display: none; align-items: center; justify-content: center; z-index: 998;
+}
+.enroll-box {
+  background: var(--bg); border:1px solid var(--border); border-radius:16px;
+  width: 95%; max-width: 400px; padding: 26px; color: var(--text);
+}
+.enroll-header { display:flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.enroll-header h2 { font-size:18px; font-weight:600; }
+.enroll-close { font-size:22px; color: rgba(255,255,255,0.7); cursor:pointer; }
+.enroll-close:hover{color:#fff;}
+#enroll-form { display:flex; flex-direction:column; gap:14px; }
+#enroll-form input, #enroll-form select, #enroll-form textarea {
+  background: rgba(255,255,255,0.08); border:1px solid var(--border);
+  color: var(--text); border-radius:10px; padding:10px 12px; font-size:14px; outline:none;
+}
+#enroll-form button {
+  background: linear-gradient(90deg,var(--accent1),var(--accent2));
+  border:none; border-radius:10px; padding:12px; color:white; font-weight:600; cursor:pointer;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:480px){
+  #enroll-btn{width:50px;height:50px;font-size:20px;}
+  #whatsapp-icon{width:52px;height:52px; bottom:80px; font-size:24px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating WhatsApp button -->
+<a href="https://wa.me/918248539239" target="_blank" id="whatsapp-icon"><i class="bi bi-whatsapp"></i></a>
+
+<!-- Enroll Button -->
+<button id="enroll-btn" aria-label="Enroll"><i class="bi bi-pencil-square"></i></button>
+
+<!-- Enroll Popup -->
+<div id="enroll-overlay">
+  <div class="enroll-box">
+    <div class="enroll-header">
+      <h2><i class="bi bi-person-plus"></i> Enroll Now</h2>
+      <span class="enroll-close" id="enroll-close">&times;</span>
+    </div>
+    <form id="enroll-form">
+      <input type="text" placeholder="Full Name" required>
+      <input type="email" placeholder="Email" required>
+      <div style="position:relative;">
+        <span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#ccc;">+91</span>
+        <input type="tel" id="enroll-phone" placeholder="Mobile Number" maxlength="10" required style="padding-left:45px;">
+      </div>
+      <select required>
+        <option value="">Select Program</option>
+        <option>Web Development</option>
+        <option>Data Science</option>
+        <option>UI/UX Design</option>
+      </select>
+      <textarea rows="3" placeholder="Short Message (optional)"></textarea>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+</div>
+
+   <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top navbar-main">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="./asset/Images/image/ft logo.webp" alt="Future Tech Logo" class="me-2 navbar-logo" style="height:40px;" />
+        <span class="navbar-future">Future</span><span class="navbar-tech">Tech</span>
+      </a>
+
+      <!-- Hamburger toggle button -->
+      <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
+        aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Collapsible menu -->
+      <div class="collapse navbar-collapse" id="navbarCollapse">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="navbar-nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="navbar-nav-link" href="about.html">About</a></li>
+
+          <li class="nav-item dropdown">
+            <a class="navbar-nav-link dropdown-toggle" href="#" id="navbarCourseDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">Course</a>
+            <ul class="dropdown-menu" aria-labelledby="navbarCourseDropdown">
+              <li><a class="navbar-dropdown-item dropdown-item" href="course.html#Software-Courses">IT Course</a></li>
+              <li><a class="navbar-dropdown-item dropdown-item" href="course.html#Design-Courses">Graphic Design</a></li>
+              <li><a class="navbar-dropdown-item dropdown-item" href="course.html#video-editing">Video Editing</a></li>
+              <li><a class="navbar-dropdown-item dropdown-item" href="course.html#Commerce-courses">Commerce</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item"><a class="navbar-nav-link" href="internship.html">Internship</a></li>
+          <li class="nav-item"><a class="navbar-nav-link" href="contact.html">Contact</a></li>
+
+          <li class="nav-item dropdown">
+            <a class="navbar-nav-link dropdown-toggle active" href="#" id="navbarMoreDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">More</a>
+            <ul class="dropdown-menu" aria-labelledby="navbarMoreDropdown">
+              <li><a class="navbar-dropdown-item dropdown-item" href="project.html">Project</a></li>
+              <li><a class="navbar-dropdown-item dropdown-item" href="partnerships.html">Tie-up Companies</a></li>
+              <li><a class="navbar-dropdown-item dropdown-item" href="blogs.html">Blog</a></li>
+              <li><a class="navbar-dropdown-item dropdown-item active" href="mentors.html">Trainers</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!-- Page Title -->
+  <div class="page-title bg-primary py-4">
+    <div class="heading">
+      <div class="container">
+        <div class="row d-flex justify-content-center text-center">
+          <div class="col-lg-8">
+            <h1 class="text-white">Meet Our Experts</h1>
+            <p class="mb-0 text-white">
+              Meet our expert trainers who will guide you in your learning journey.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trainers Section -->
+  <section id="trainers" class="section trainers py-5">
+    <div class="container">
+      <div class="row gy-5">
+
+        <!-- Trainer 1 -->
+        <div class="col-lg-4 col-md-6 member" data-aos="fade-up" data-aos-delay="100">
+          <div class="member-img">
+            <img src="./asset/Images/trainers/team-1.jpg" class="img-fluid" alt="">
+            <div class="social">
+              <a href="#"><i class="bi bi-twitter-x"></i></a>
+              <a href="#"><i class="bi bi-facebook"></i></a>
+              <a href="#"><i class="bi bi-instagram"></i></a>
+              <a href="#"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+          <div class="member-info text-center">
+            <h4>Walter White</h4>
+            <span>Business</span>
+            <p>Expert in corporate strategy and business development.</p>
+          </div>
+        </div>
+
+        <!-- Trainer 2 -->
+        <div class="col-lg-4 col-md-6 member" data-aos="fade-up" data-aos-delay="200">
+          <div class="member-img">
+            <img src="./asset/Images/trainers/team-2.jpg" class="img-fluid" alt="">
+            <div class="social">
+              <a href="#"><i class="bi bi-twitter-x"></i></a>
+              <a href="#"><i class="bi bi-facebook"></i></a>
+              <a href="#"><i class="bi bi-instagram"></i></a>
+              <a href="#"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+          <div class="member-info text-center">
+            <h4>Sarah Johnson</h4>
+            <span>Marketing</span>
+            <p>Specialist in digital marketing and brand growth strategies.</p>
+          </div>
+        </div>
+
+        <!-- Trainer 3 -->
+        <div class="col-lg-4 col-md-6 member" data-aos="fade-up" data-aos-delay="300">
+          <div class="member-img">
+            <img src="./asset/Images/trainers/team-3.jpg" class="img-fluid" alt="">
+            <div class="social">
+              <a href="#"><i class="bi bi-twitter-x"></i></a>
+              <a href="#"><i class="bi bi-facebook"></i></a>
+              <a href="#"><i class="bi bi-instagram"></i></a>
+              <a href="#"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+          <div class="member-info text-center">
+            <h4>William Anderson</h4>
+            <span>Maths</span>
+            <p>Passionate mathematics mentor with interactive teaching style.</p>
+          </div>
+        </div>
+
+        <!-- Trainer 4 -->
+        <div class="col-lg-4 col-md-6 member" data-aos="fade-up" data-aos-delay="400">
+          <div class="member-img">
+            <img src="./asset/Images/trainers/team-4.jpg" class="img-fluid" alt="">
+            <div class="social">
+              <a href="#"><i class="bi bi-twitter-x"></i></a>
+              <a href="#"><i class="bi bi-facebook"></i></a>
+              <a href="#"><i class="bi bi-instagram"></i></a>
+              <a href="#"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+          <div class="member-info text-center">
+            <h4>Amanda Jepson</h4>
+            <span>Languages</span>
+            <p>Teaches multiple foreign languages with practical learning methods.</p>
+          </div>
+        </div>
+
+        <!-- Trainer 5 -->
+        <div class="col-lg-4 col-md-6 member" data-aos="fade-up" data-aos-delay="500">
+          <div class="member-img">
+            <img src="./asset/Images/trainers/team-5.jpg" class="img-fluid" alt="">
+            <div class="social">
+              <a href="#"><i class="bi bi-twitter-x"></i></a>
+              <a href="#"><i class="bi bi-facebook"></i></a>
+              <a href="#"><i class="bi bi-instagram"></i></a>
+              <a href="#"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+          <div class="member-info text-center">
+            <h4>Brian Doe</h4>
+            <span>Web Development</span>
+            <p>Full-stack developer with hands-on project training experience.</p>
+          </div>
+        </div>
+
+        <!-- Trainer 6 -->
+        <div class="col-lg-4 col-md-6 member" data-aos="fade-up" data-aos-delay="600">
+          <div class="member-img">
+            <img src="./asset/Images/trainers/team-6.jpg" class="img-fluid" alt="">
+            <div class="social">
+              <a href="#"><i class="bi bi-twitter-x"></i></a>
+              <a href="#"><i class="bi bi-facebook"></i></a>
+              <a href="#"><i class="bi bi-instagram"></i></a>
+              <a href="#"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+          <div class="member-info text-center">
+            <h4>Josepha Palas</h4>
+            <span>Business</span>
+            <p>Guides students in business planning and entrepreneurial growth.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- FOOTER -->
+  <footer class="footer-section">
+    <div class="container">
+      <div class="row footer-content">
+        <div class="col-md-4 mb-4">
+          <div class="footer-brand">
+            <img src="./asset/Images/image/ft logo.webp" alt="Future Tech Logo" style="height:35px;" />
+            <span class="footer-future">Future</span><span class="footer-tech">Tech</span>
+          </div>
+          <p class="mt-2">Empowering students with skills for tomorrow. Future Tech offers hands-on training in IT,
+            design, and media.</p>
+        </div>
+        <div class="col-md-2 footer-links">
+          <h6>Quick Links</h6>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="internship.html">Internship</a>
+        </div>
+        <div class="col-md-3 footer-links">
+          <h6>Courses</h6>
+          <a href="course.htmlSoftware-Courses" >IT Course</a>
+          <a href="course.html#Design-Courses"  >Graphic Design</a>
+          <a href="course.html#video-editing"   >Video Editing</a>
+          <a href="course.html#Commerce-courses">Commerce</a>
+        </div>
+        <div class="col-md-3 footer-links">
+          <h6>More</h6>
+          <a href="project.html">Projects</a>
+          <a href="partnerships.html">Tie-up Companies</a>
+          <a href="blogs.html">Blog</a>
+          <a href="contact.html">Support</a>
+        </div>
+      </div>
+
+      <div class="icons-container">
+        <h5>Follow Us</h5>
+        <div class="icons">
+          <a href="https://www.facebook.com/profile.php?id=61556720379707&mibextid=ZbWKwL"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://whatsapp.com/channel/0029VaQBYN74yltWAXVcdN39"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://www.instagram.com/future_techacademy"><i class="fab fa-instagram"></i></a>
+          <a href="https://youtube.com/@FutureTechAcademy-vt1nw?si=-CfSIWaQWBXD7-Sf"><i class="fab fa-youtube"></i></a>
+        </div>
+
+        <div class="footer-subscribe-box mt-4">
+          <form class="footer-subscribe-form d-flex flex-column flex-md-row align-items-center"
+            onsubmit="event.preventDefault(); alert('Subscribed!');">
+            <input type="email" class="footer-input form-control me-md-2 mb-2 mb-md-0" placeholder="Enter your email"
+              required />
+            <button type="submit" class="footer-button btn">Subscribe</button>
+          </form>
+        </div>
+
+        <div class="footer-bottom mt-4">
+          © 2025 Future Tech. All rights reserved.
+        </div>
+      </div>
+  </footer>
+
+  <script src="./asset/scripts/header&footer.js"></script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- AOS JS -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  
+  <script>
+    AOS.init({
+      duration: 1000, // animation duration
+      once: true      // run animation only once
+    });
+
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Enroll Popup Script
+const enrollBtn = document.getElementById('enroll-btn');
+const enrollOverlay = document.getElementById('enroll-overlay');
+const enrollClose = document.getElementById('enroll-close');
+
+enrollBtn.addEventListener('click', ()=>{ enrollOverlay.style.display='flex'; });
+enrollClose.addEventListener('click', ()=>{ enrollOverlay.style.display='none'; });
+window.addEventListener('click', e => { if(e.target==enrollOverlay) enrollOverlay.style.display='none'; });
+</script>
+</body>
+</html>

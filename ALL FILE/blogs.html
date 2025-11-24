@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Blog Page</title>
+        <link rel="icon" href="./asset/Images/image/ft logo.webp" type="image/x-icon" />
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+            <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+
+      <!-- Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <!-- link blog css page -->
+  <link rel="stylesheet" href="./asset/styles/blogs_style.css">  
+  <link rel="stylesheet" href="./asset/styles/header&footer.css">
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<style>
+:root{
+  --accent1:#7c3aed;
+  --accent2:#06b6d4;
+  --bg:rgba(17,25,40,0.85);
+  --text:#eef2ff;
+  --border:rgba(255,255,255,0.12);
+  font-family:"Poppins",sans-serif;
+}
+
+/* ===== WHATSAPP ICON ===== */
+#whatsapp-icon {
+  position: fixed; right: 20px; bottom: 90px; z-index: 9999;
+  width: 60px; height: 60px; border-radius: 50%; display: flex;
+  align-items: center; justify-content: center; background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  color: #fff; font-size: 28px; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+#whatsapp-icon:hover{transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,0.22); color: #fff;}
+
+/* ===== ENROLL BUTTON ===== */
+#enroll-btn {
+  position: fixed; bottom: 20px; right: 20px;
+  width: 60px; height: 60px; border-radius: 50%; border: none;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; cursor: pointer;
+  background: linear-gradient(135deg,var(--accent1),var(--accent2));
+  color: white; box-shadow: 0 8px 22px rgba(0,0,0,0.45); transition: transform .25s ease; z-index: 999;
+}
+#enroll-btn:hover{transform: scale(1.1);}
+
+/* ===== ENROLL POPUP ===== */
+#enroll-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(6px);
+  display: none; align-items: center; justify-content: center; z-index: 998;
+}
+.enroll-box {
+  background: var(--bg); border:1px solid var(--border); border-radius:16px;
+  width: 95%; max-width: 400px; padding: 26px; color: var(--text);
+}
+.enroll-header { display:flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.enroll-header h2 { font-size:18px; font-weight:600; }
+.enroll-close { font-size:22px; color: rgba(255,255,255,0.7); cursor:pointer; }
+.enroll-close:hover{color:#fff;}
+#enroll-form { display:flex; flex-direction:column; gap:14px; }
+#enroll-form input, #enroll-form select, #enroll-form textarea {
+  background: rgba(255,255,255,0.08); border:1px solid var(--border);
+  color: var(--text); border-radius:10px; padding:10px 12px; font-size:14px; outline:none;
+}
+#enroll-form button {
+  background: linear-gradient(90deg,var(--accent1),var(--accent2));
+  border:none; border-radius:10px; padding:12px; color:white; font-weight:600; cursor:pointer;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:480px){
+  #enroll-btn{width:50px;height:50px;font-size:20px;}
+  #whatsapp-icon{width:52px;height:52px; bottom:80px; font-size:24px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Floating WhatsApp button -->
+<a href="https://wa.me/918248539239" target="_blank" id="whatsapp-icon"><i class="bi bi-whatsapp"></i></a>
+
+<!-- Enroll Button -->
+<button id="enroll-btn" aria-label="Enroll"><i class="bi bi-pencil-square"></i></button>
+
+<!-- Enroll Popup -->
+<div id="enroll-overlay">
+  <div class="enroll-box">
+    <div class="enroll-header">
+      <h2><i class="bi bi-person-plus"></i> Enroll Now</h2>
+      <span class="enroll-close" id="enroll-close">&times;</span>
+    </div>
+    <form id="enroll-form">
+      <input type="text" placeholder="Full Name" required>
+      <input type="email" placeholder="Email" required>
+      <div style="position:relative;">
+        <span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#ccc;">+91</span>
+        <input type="tel" id="enroll-phone" placeholder="Mobile Number" maxlength="10" required style="padding-left:45px;">
+      </div>
+      <select required>
+        <option value="">Select Program</option>
+        <option>Web Development</option>
+        <option>Data Science</option>
+        <option>UI/UX Design</option>
+      </select>
+      <textarea rows="3" placeholder="Short Message (optional)"></textarea>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+</div>
+
+      <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top navbar-main">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="./asset/Images/image/ft logo.webp" alt="Future Tech Logo" class="me-2 navbar-logo" style="height:40px;" />
+        <span class="navbar-future">Future</span><span class="navbar-tech">Tech</span>
+      </a>
+
+      <!-- Hamburger toggle button -->
+      <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
+        aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Collapsible menu -->
+      <div class="collapse navbar-collapse" id="navbarCollapse">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="navbar-nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="navbar-nav-link" href="about.html">About</a></li>
+
+          <li class="nav-item dropdown">
+            <a class="navbar-nav-link dropdown-toggle" href="#" id="navbarCourseDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">Course</a>
+            <ul class="dropdown-menu" aria-labelledby="navbarCourseDropdown">
+              <li><a class="navbar-dropdown-item dropdown-item" href="course.html#Software-Courses" >IT Course</a></li>
+              <li><a class="navbar-dropdown-item dropdown-item" href="course.html#Design-Courses"  >Graphic Design</a></li>
+              <li><a class="navbar-dropdown-item dropdown-item" href="course.html#video-editing"   >Video Editing</a></li>
+              <li><a class="navbar-dropdown-item dropdown-item" href="course.html#Commerce-courses">Compass</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item"><a class="navbar-nav-link" href="internship.html">Internship</a></li>
+          <li class="nav-item"><a class="navbar-nav-link" href="contact.html">Contact</a></li>
+
+          <li class="nav-item dropdown">
+            <a class="navbar-nav-link dropdown-toggle active" href="#" id="navbarMoreDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">More</a>
+            <ul class="dropdown-menu" aria-labelledby="navbarMoreDropdown">
+              <li><a class="navbar-dropdown-item dropdown-item" href="project.html">Project</a></li>
+              <li><a class="navbar-dropdown-item dropdown-item" href="partnerships.html">Tie-up Companies</a></li>
+              <li><a class="navbar-dropdown-item dropdown-item active" href="blogs.html">Blog</a></li>
+              <li><a class="navbar-dropdown-item dropdown-item" href="mentors.html">Trainers</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+   
+    <!-- Hero Section with Parallax -->
+    <section class="hero-section" id="home">
+        <div class="hero-content">
+            <h1 class="display-3 fw-bold mb-3">Welcome to TechBlog</h1>
+            <p class="lead">Exploring the Future of Technology</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container mt-5" id="blog">
+        <div class="row">
+            <!-- Blog Posts Column -->
+            <div class="col-lg-8">
+                <h2 class="mb-4 fw-bold">Latest Articles</h2>
+                
+                <!-- Blog Card 1 -->
+                <div class="card blog-card">
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800" class="card-img-top" alt="Blog 1">
+                    <div class="card-body">
+                        <h5 class="card-title">The Future of Web Development</h5>
+                        <p class="text-muted small mb-2">March 15, 2025 • 5 min read</p>
+                        <p class="card-text">Discover the latest trends and technologies shaping the future of web development, from AI integration to progressive web apps.</p>
+                        <button class="btn btn-read-more">Read More</button>
+                    </div>
+                </div>
+
+                <!-- Blog Card 2 -->
+                <div class="card blog-card">
+                    <img src="https://images.unsplash.com/photo-1555255707-c07966088b7b?w=800" class="card-img-top" alt="Blog 2">
+                    <div class="card-body">
+                        <h5 class="card-title">Mastering JavaScript Animations</h5>
+                        <p class="text-muted small mb-2">March 12, 2025 • 7 min read</p>
+                        <p class="card-text">Learn advanced techniques for creating smooth, performant animations that enhance user experience without compromising speed.</p>
+                        <button class="btn btn-read-more">Read More</button>
+                    </div>
+                </div>
+
+                <!-- Blog Card 3 -->
+                <div class="card blog-card">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800" class="card-img-top" alt="Blog 3">
+                    <div class="card-body">
+                        <h5 class="card-title">Responsive Design Best Practices</h5>
+                        <p class="text-muted small mb-2">March 10, 2025 • 6 min read</p>
+                        <p class="card-text">Essential principles and techniques for creating websites that look great on any device, from mobile to desktop.</p>
+                        <button class="btn btn-read-more">Read More</button>
+                    </div>
+                </div>
+
+                <!-- Blog Card 4 -->
+                <div class="card blog-card">
+                    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800" class="card-img-top" alt="Blog 4">
+                    <div class="card-body">
+                        <h5 class="card-title">Modern CSS Techniques</h5>
+                        <p class="text-muted small mb-2">March 8, 2025 • 4 min read</p>
+                        <p class="card-text">Explore the latest CSS features including Grid, Flexbox, and custom properties to create stunning layouts.</p>
+                        <button class="btn btn-read-more">Read More</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <aside class="sidebar">
+                    <!-- Categories Widget -->
+                    <div class="sidebar-widget">
+                        <h4>Categories</h4>
+                        <div class="category-item">Web Development</div>
+                        <div class="category-item">JavaScript</div>
+                        <div class="category-item">CSS & Design</div>
+                        <div class="category-item">Performance</div>
+                        <div class="category-item">Tutorials</div>
+                    </div>
+
+                    <!-- Popular Posts Widget -->
+                    <div class="sidebar-widget">
+                        <h4>Popular Posts</h4>
+                        <div class="small">
+                            <div class="mb-3">
+                                <strong>Getting Started with React</strong>
+                                <p class="text-muted mb-0">1,234 views</p>
+                            </div>
+                            <div class="mb-3">
+                                <strong>Node.js Best Practices</strong>
+                                <p class="text-muted mb-0">987 views</p>
+                            </div>
+                            <div class="mb-3">
+                                <strong>CSS Grid vs Flexbox</strong>
+                                <p class="text-muted mb-0">856 views</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Newsletter Widget -->
+                    <div class="sidebar-widget">
+                        <h4>Newsletter</h4>
+                        <p class="small">Subscribe to get the latest articles delivered to your inbox.</p>
+                        <input type="email" class="form-control mb-2" placeholder="Your email">
+                        <button class="btn btn-read-more w-100">Subscribe</button>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+     <!-- FOOTER -->
+  <footer class="footer-section">
+    <div class="container">
+      <div class="row footer-content">
+        <div class="col-md-4 mb-4">
+          <div class="footer-brand">
+            <img src="./asset/Images/image/ft logo.webp" alt="Future Tech Logo" style="height:35px;" />
+            <span class="footer-future">Future</span><span class="footer-tech">Tech</span>
+          </div>
+          <p class="mt-2">Empowering students with skills for tomorrow. Future Tech offers hands-on training in IT,
+            design, and media.</p>
+        </div>
+        <div class="col-md-2 footer-links">
+          <h6>Quick Links</h6>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="internship.html">Internship</a>
+        </div>
+        <div class="col-md-3 footer-links">
+          <h6>Courses</h6>
+          <a href="course.htmlSoftware-Courses">IT Course</a>
+          <a href="course.html#Design-Courses">Graphic Design</a>
+          <a href="course.html#video-editing">Video Editing</a>
+          <a href="course.html#Commerce-courses">Commerce</a>
+        </div>
+        <div class="col-md-3 footer-links">
+          <h6>More</h6>
+          <a href="project.html">Projects</a>
+          <a href="partnerships.html">Tie-up Companies</a>
+          <a href="blogs.html">Blog</a>
+          <a href="contact.html">Support</a>
+        </div>
+      </div>
+
+      <div class="icons-container">
+        <h5>Follow Us</h5>
+        <div class="icons">
+          <a href="https://www.facebook.com/profile.php?id=61556720379707&mibextid=ZbWKwL"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://whatsapp.com/channel/0029VaQBYN74yltWAXVcdN39"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://www.instagram.com/future_techacademy"><i class="fab fa-instagram"></i></a>
+          <a href="https://youtube.com/@FutureTechAcademy-vt1nw?si=-CfSIWaQWBXD7-Sf"><i class="fab fa-youtube"></i></a>
+        </div>
+
+        <div class="footer-subscribe-box mt-4">
+          <form class="footer-subscribe-form d-flex flex-column flex-md-row align-items-center"
+            onsubmit="event.preventDefault(); alert('Subscribed!');">
+            <input type="email" class="footer-input form-control me-md-2 mb-2 mb-md-0" placeholder="Enter your email"
+              required />
+            <button type="submit" class="footer-button btn">Subscribe</button>
+          </form>
+        </div>
+
+        <div class="footer-bottom mt-4">
+          © 2025 Future Tech. All rights reserved.
+        </div>
+      </div>
+  </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./asset/scripts/blogs_script.js"></script>
+    <script src="./asset/scripts/header&footer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Enroll Popup Script
+const enrollBtn = document.getElementById('enroll-btn');
+const enrollOverlay = document.getElementById('enroll-overlay');
+const enrollClose = document.getElementById('enroll-close');
+
+enrollBtn.addEventListener('click', ()=>{ enrollOverlay.style.display='flex'; });
+enrollClose.addEventListener('click', ()=>{ enrollOverlay.style.display='none'; });
+window.addEventListener('click', e => { if(e.target==enrollOverlay) enrollOverlay.style.display='none'; });
+</script>
+</body>
+</html>
